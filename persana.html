@@ -279,6 +279,39 @@
   table.bl-diag .pill { white-space: nowrap; }
   .aw-key i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
   @media (max-width: 520px) { .hb { grid-template-columns: minmax(0,1fr) 88px; } .hb-t { grid-column: 1 / -1; grid-row: 2; } }
+
+  /* v0.7: simulated FSE, local resistance, Patient Agent */
+  .fse { border: 1px solid var(--line); border-radius: 12px; padding: 12px; margin-bottom: 16px; background: var(--surface-2); }
+  .fse .btn-row select { flex: 1; min-width: 0; }
+  .fse-out { margin-top: 10px; }
+  .fse-out .sig b { text-align: right; font-weight: 600; }
+  details.fse-json { margin-top: 8px; font-size: 13px; }
+  details.fse-json summary { cursor: pointer; color: var(--brand); }
+  details.fse-json pre { max-height: 240px; overflow: auto; font-size: 11px; background: #0f1b2d; color: #e2e8f0; padding: 10px; border-radius: 8px; white-space: pre; }
+  table.loc td, table.loc th { white-space: nowrap; padding: 6px 8px; vertical-align: middle; }
+  table.loc tr.sel td { background: var(--brand-soft); }
+  pre.eqn { font-size: 12px; color: var(--ink); background: var(--surface-2); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; white-space: pre; overflow-x: auto; margin: 0; }
+  .adh { display: inline-block; width: 64px; height: 8px; background: var(--line); border-radius: 4px; vertical-align: middle; margin-right: 6px; overflow: hidden; }
+  .adh-b { height: 100%; background: var(--teal); }
+  .adh-b.low { background: var(--amber); }
+  .cb-line { display: flex; gap: 8px; align-items: center; font-size: 14px; margin-top: 4px; }
+  .phone { max-width: 340px; margin: 0 auto; border: 10px solid #0f1b2d; border-radius: 28px; background: #f8fafc; overflow: hidden; }
+  .ph-top { background: var(--brand); color: #fff; font-weight: 600; font-size: 14px; padding: 10px 14px; }
+  .ph-body { padding: 12px; display: grid; gap: 10px; max-height: 560px; overflow-y: auto; }
+  .bub { background: #fff; border: 1px solid var(--line); border-radius: 14px 14px 14px 4px; padding: 9px 11px; font-size: 13px; line-height: 1.45; }
+  .bub.warn { background: #fff7ed; border-color: #fdba74; }
+  .bub ul { margin: 6px 0 0; padding-left: 18px; }
+  .bub-tag { display: inline-block; margin-left: 6px; font-size: 10px; font-weight: 700; color: var(--brand); background: var(--brand-soft); border-radius: 6px; padding: 0 5px; }
+  .ph-day { font-size: 12px; color: var(--muted); text-align: center; }
+  .ph-doses, .ph-form { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 10px; display: grid; gap: 8px; font-size: 13px; }
+  .ph-dose { display: flex; justify-content: space-between; align-items: center; }
+  .ph-dose .ok { color: var(--teal); font-weight: 600; }
+  .ph-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .ph-chips .chip[aria-pressed="true"] { background: var(--brand); color: #fff; border-color: var(--brand); }
+  .ph-list { margin: 0; padding-left: 18px; font-size: 12px; color: var(--ink-2); }
+  .ph-err { color: #b91c1c; font-weight: 600; }
+  .ph-ics { margin: 0 12px 8px; }
+  .ph-foot { font-size: 10px; color: var(--muted); padding: 0 12px 10px; }
 </style>
 </head>
 <body>
@@ -301,17 +334,19 @@
     <button class="nav-btn" data-view="dash" aria-current="page"><span class="nav-ico">◎</span>Dashboard</button>
     <button class="nav-btn" data-view="consult"><span class="nav-ico">✚</span>New consultation</button>
     <button class="nav-btn" data-view="log"><span class="nav-ico">≣</span>Decision log</button>
+    <button class="nav-btn" data-view="followup"><span class="nav-ico">♡</span>Patient follow-up</button>
     <div class="nav-group">Network</div>
     <button class="nav-btn" data-view="network"><span class="nav-ico">⌗</span>Stewardship</button>
     <button class="nav-btn" data-view="validate"><span class="nav-ico">✓</span>Validation</button>
     <button class="nav-btn" data-view="baseline"><span class="nav-ico">▤</span>Practice baseline</button>
     <button class="nav-btn" data-view="priors"><span class="nav-ico">◐</span>Regional priors</button>
+    <button class="nav-btn" data-view="local"><span class="nav-ico">◑</span>Local resistance</button>
     <div class="nav-group">Platform</div>
     <button class="nav-btn" data-view="pathways"><span class="nav-ico">⇶</span>Pathways<span class="nav-badge">1 live</span></button>
     <button class="nav-btn" data-view="integrations"><span class="nav-ico">⇄</span>Integrations</button>
     <button class="nav-btn" data-view="rules"><span class="nav-ico">§</span>Rules &amp; safety</button>
     <button class="nav-btn" data-view="trust"><span class="nav-ico">◇</span>Trust &amp; compliance</button>
-    <div class="side-foot">Demo environment · synthetic data only<br>Rules v0.3.0 · app v0.6<div id="store-status" data-store-status style="margin-top:8px;color:#e2e8f0">Connecting to the shared log…</div></div>
+    <div class="side-foot">Demo environment · synthetic data only<br>Rules v0.3.0 · app v0.7<div id="store-status" data-store-status style="margin-top:8px;color:#e2e8f0">Connecting to the shared log…</div></div>
   </aside>
 
   <main id="main" tabindex="-1"></main>
@@ -579,7 +614,7 @@ async function connectStore() {
       if (S.store.status === "connecting" || S.store.status === "slow") S.store = { status: "live" };
     }
     rebuildLog();
-    if (S.view === "dash" || S.view === "log") render(); else showStoreStatus();
+    if (S.view === "dash" || S.view === "log" || S.view === "followup") render(); else showStoreStatus();
   }, err => {
     clearTimeout(timer);
     S.store = { status: err && err.code === "revoked" ? "local" : "error" };
@@ -656,23 +691,25 @@ function startCase() {
   if (!(f.days >= 1 && f.days <= 60)) { S.msg = { tone: "bad", text: "Enter days of symptoms between 1 and 60." }; render(); return; }
   const gate = captureGateError(S.capture);
   if (gate) { S.msg = { tone: "bad", text: gate }; render(); return; }
-  const c = { id: "C-" + rid().slice(0, 6).toUpperCase(), recorded_at: new Date().toISOString(), age: f.age, exudate: f.exudate, nodes: f.nodes, fever: f.fever, cough: f.cough, days: f.days, allergy: f.allergy };
+  const c = { id: "C-" + rid().slice(0, 6).toUpperCase(), recorded_at: new Date().toISOString(), age: f.age, exudate: f.exudate, nodes: f.nodes, fever: f.fever, cough: f.cough, days: f.days, allergy: f.allergy, district: S.district };
   S.case = c;
   S.caseHash = hash(JSON.stringify({ age: c.age, exudate: c.exudate, nodes: c.nodes, fever: c.fever, cough: c.cough, days: c.days }));
   Object.assign(S, blankCaseState());
   S.leaf = blankLeaf();
-  logEvent("ASSESSMENT_RECORDED", captureMetaOf(S.capture));
+  logEvent("ASSESSMENT_RECORDED", Object.assign(captureMetaOf(S.capture), fseMetaOf()));
   render();
 }
 
 function loadDemo(k) {
   S.form = { age: "15-44", exudate: true, nodes: true, fever: true, cough: false, days: 3, allergy: k === "B" ? "yes" : "none" };
   S.capture = blankCapture();
+  S.fse.data = null; S.fse.ref = null;
   startCase();
 }
 
 function newCase() {
   S.case = null; S.caseHash = null;
+  S.fse.data = null; S.fse.ref = null;
   S.capture = blankCapture(); S.leaf = blankLeaf();
   Object.assign(S, blankCaseState());
   render();
@@ -875,6 +912,7 @@ function viewConsult() {
     <div class="card">
       <h2>Consultation findings</h2>
       <p class="hint">Fill them from the consultation note, or set them by hand. Demo cases are pre-filled.</p>
+      ${fsePanel()}
       ${capturePanel()}
       <div class="btn-row" style="margin-bottom:16px">
         <button class="btn secondary" onclick="loadDemo('A')">Demo: no allergy</button>
@@ -889,6 +927,7 @@ function viewConsult() {
       <div class="field"><label class="label" for="days">Days with symptoms${capBadge("days")}</label>
         <input type="number" id="days" min="1" max="60" value="${f.days}" style="max-width:160px" onchange="setDays(this.value)"></div>
       ${chipGroup("Penicillin allergy (from EHR)", "allergy", [["none", "None known"], ["yes", "Recorded"], ["unknown", "Unknown"]])}
+      ${districtField()}
       <div class="btn-row"><button class="btn" onclick="startCase()">Calculate score</button></div>
       ${S.case ? "" : msgHtml()}
     </div>`;
@@ -897,7 +936,7 @@ function viewConsult() {
   if (!S.case) {
     body = `<div class="card"><h2>Next step</h2><p class="hint">Fill the findings from the note or by hand${S.capture.method ? ", confirm them" : ""}, then calculate. The score, guidance, options and patient leaflet appear here.</p></div>`;
   } else {
-    body = scoreCard() + optionsCard() + decisionCard() + rxCard() + leafletCard() + feedbackCard();
+    body = scoreCard() + optionsCard() + decisionCard() + rxCard() + leafletCard() + patientAgentCard() + feedbackCard();
   }
 
   return `
@@ -966,6 +1005,7 @@ function optionsCard() {
       <div class="meta">${esc(o.tag)}</div>
       <div class="note">${esc(o.note)}</div>
       ${o.context ? `<div class="ctx">${esc(o.context)}<br>Sources: ${o.sources.map(([t, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>`).join(" · ")}</div>` : ""}
+      ${localLine(o)}
       <div class="meta">Dose and duration: per approved clinical reference (pending sign-off)</div>
       ${o.blocked ? `<div class="lock">${esc(o.blocked)}</div>` : ""}
       <button class="btn ${sel ? "teal" : "secondary"}" style="margin-top:4px" ${disabled ? "disabled" : ""} onclick="pick('${o.id}')">${sel ? "✓ Selected" : "Select"}</button>
@@ -1346,7 +1386,12 @@ const EVENT_LABEL = {
   PRESCRIPTION_RECORDED: "Prescription recorded",
   FEEDBACK_RECORDED: "Rating given",
   LEAFLET_GIVEN: "Leaflet given",
-  RULE_OVERRIDE_FLAGGED: "Allergy changed after decision"
+  RULE_OVERRIDE_FLAGGED: "Allergy changed after decision",
+  FOLLOWUP_STARTED: "Patient Agent started",
+  DOSE_TAKEN: "Dose confirmed by the patient",
+  CHECKIN_RECORDED: "Patient check-in",
+  OUTCOME_RECORDED: "Outcome reported by the patient",
+  PATIENT_MESSAGE_ADAPTED: "Patient messages adapted by AI"
 };
 const ACTION_LABEL = { ACCEPTED: "Antibiotic prescribed", NO_ANTIBIOTIC: "No antibiotic" };
 const RADT_LABEL = { not_done: "Not done", positive: "Positive", negative: "Negative" };
@@ -1397,7 +1442,7 @@ function copySummary() {
 // pathways roadmap, integrations (FHIR export), trust & compliance
 // ======================================================================
 
-const APP_VERSION = "0.6";
+const APP_VERSION = "0.7";
 
 // ---------- Capabilities: Claude (sample) and dictation ----------
 
@@ -2702,7 +2747,9 @@ const INTEGRATIONS = [
   { name: "FHIR R4 export", status: "proto", what: "Exports the consultation as a standard FHIR bundle that other systems can read." },
   { name: "GP record software (Millewin, FPF, Medico 2000…)", status: "plan", what: "Open PerSana from the patient record, prefill age and allergies, and write the decision back." },
   { name: "Electronic prescription (Sistema TS)", status: "plan", what: "Send the prescription the GP confirmed to the national e-prescription system." },
-  { name: "Fascicolo Sanitario Elettronico", status: "plan", what: "Share the consultation summary and leaflet with the patient's health record." },
+  { name: "Fascicolo Sanitario Elettronico", status: "sim", what: "Simulated: reads age, allergies, past antibiotics and conditions from synthetic FHIR R4 records. A real connection needs regional accreditation." },
+  { name: "Patient Agent (follow-up)", status: "proto", what: "Dose reminders as a calendar file, daily check-ins with fixed warning signs, and outcomes logged for the GP." },
+  { name: "Local resistance model", status: "sim", what: "Probability of resistance by district from GP prescribing and past resistance. Trained on simulated territorial data." },
   { name: "Laboratory results and antibiograms", status: "plan", what: "Receive rapid-test and culture results and local resistance data." },
   { name: "ASL stewardship reporting", status: "proto", what: "Network view and feedback letters, shown on synthetic data." }
 ];
@@ -2741,7 +2788,7 @@ function viewIntegrations() {
   const fb = fhirBundle();
   return `<div class="topbar"><div><h1>Integrations</h1><div class="sub">How PerSana fits into the GP's existing tools</div></div></div>
     <div class="grid three" style="margin-bottom:16px">${INTEGRATIONS.map(x => `<div class="card">
-      <span class="pill ${x.status === "proto" ? "teal" : "grey"}">${x.status === "proto" ? "Working in prototype" : "Planned"}</span>
+      <span class="pill ${x.status === "proto" ? "teal" : x.status === "sim" ? "amber" : "grey"}">${x.status === "proto" ? "Working in prototype" : x.status === "sim" ? "Simulated in prototype" : "Planned"}</span>
       <h2 style="margin-top:12px">${esc(x.name)}</h2><p style="margin:0;font-size:14px;color:var(--ink-2)">${esc(x.what)}</p></div>`).join("")}</div>
     <div class="card"><h2>FHIR bundle for ${fb.sample ? "an example case" : "case " + esc(S.case.id)}</h2>
       <p class="hint">${fb.sample ? "Open a case in New consultation to export it instead of this example." : "Built from the case open in New consultation."} Local codes for now: SNOMED CT and LOINC mapping is pending terminology review. No patient identifiers are included.</p>
@@ -2760,7 +2807,7 @@ function viewTrust() {
     ["Audit trail", "teal", "Working", "Every finding, decision, prescription and leaflet is logged with the rule version and the GP's reason.", "log"],
     ["Clinical sign-off of the rules", "amber", "Not started", "Needs a GP, an infectious-disease specialist and a pharmacist to review thresholds, options and leaflet text."],
     ["CE marking (EU MDR)", "amber", "Not started", "Provisionally Class IIa under Rule 11 for decision-support software. To be confirmed with a regulatory advisor."],
-    ["EU AI Act", "amber", "Assessment pending", "AI is used only to read notes and adapt leaflet wording, always confirmed by the GP. In a CE-marked device, these features would likely count as high-risk AI."],
+    ["EU AI Act", "amber", "Assessment pending", "AI is used only to read notes and to adapt the wording of the leaflet and of patient messages, always checked by people. In a CE-marked device, these features would likely count as high-risk AI."],
     ["GDPR and DPIA", "amber", "DPIA not started", "The prototype uses synthetic data only. Notes are scrubbed before AI reads them and are never saved. Validation files stay in the browser."],
     ["Partner GP data", "amber", "Check pending", "Anonymised export from a family doctor: anonymisation check of the file and the doctor's written confirmation still to do."],
     ["Hosting and security", "grey", "Prototype", "Demo website on GitHub Pages, with no patient data. Production hosting in the EU, access control and penetration testing are planned."]
@@ -2774,19 +2821,27 @@ function viewTrust() {
           <ol class="how"><li>The GP records findings, by hand or from the consultation note with AI, and confirms them (S10).</li>
             <li>Fixed, versioned rules compute the McIsaac score and lock or unlock options (S1–S6). No machine learning is involved in this step.</li>
             <li>The GP decides and writes a reason (S8). The decision is logged with the rule version (S7).</li>
-            <li>The patient gets a leaflet whose warning signs are fixed text (S12).</li></ol></div>
+            <li>The patient gets a leaflet whose warning signs are fixed text (S12).</li>
+            <li>If the patient agrees, the Patient Agent sends dose reminders and daily check-ins. It never changes the prescription, and its warning signs are the same fixed text.</li></ol></div>
         <div class="card"><h2>Data sources</h2>
           <ul class="plain"><li>Decision history: synthetic records, plus decisions made in this prototype.</li>
             <li>Practice baseline: a practice's own anonymised export, read in the browser only.</li>
             <li>Regional resistance: ECDC EARS-Net, 1999–2019 (no licence stated: prototype use only).</li>
             <li>Macrolide resistance in group A strep: published Italian studies, cited in the consultation.</li>
-            <li>Network view: simulated practices.</li></ul>
+            <li>Network view: simulated practices.</li>
+            <li>FSE records: synthetic FHIR bundles. No connection to a real FSE.</li>
+            <li>Local resistance model: simulated territorial data, 20 districts, 2019–2025.</li>
+            <li>Patient follow-up: answers entered in the in-app patient view, plus simulated patients when demo data is on.</li></ul>
           <p class="tag">Data and model card: available on request</p></div>
         <div class="card"><h2>Clinical advisors</h2><p style="margin:0;font-size:14px">Not yet appointed. Needed: a GP, an infectious-disease specialist and a pharmacist.</p></div>
       </div></div>`;
 }
 
 function logExtra(e) {
+  if (e.event_type === "FOLLOWUP_STARTED" && e.plan) return e.plan.kind === "abx" ? ` <span data-noi18n>· ${esc(e.plan.drug)} ${e.plan.per_day}×${e.plan.days}</span>` : ` <span>· No antibiotic</span>`;
+  if (e.event_type === "CHECKIN_RECORDED" && e.red_flag && e.red_flag !== "none") return ` <span>· warning signs reported</span>`;
+  if (e.event_type === "OUTCOME_RECORDED") return ` <span>· ${esc(OUTCOME_LABEL[e.outcome] || "")}</span>`;
+  if (e.fse && !(e.capture && (e.capture.method === "ai" || e.capture.method === "keyword"))) return ` <span>· age and allergy from the simulated FSE</span>`;
   if (e.capture && (e.capture.method === "ai" || e.capture.method === "keyword")) return ` <span>${e.capture.method === "ai" ? "· findings from note (AI, confirmed by GP)" : "· findings from note (parser, confirmed by GP)"}</span>`;
   if (e.leaflet && typeof e.leaflet === "object") return ` <span data-noi18n>${esc(trf(e.leaflet.ai_adapted ? "· leaflet in {lang}, wording adapted by AI" : "· leaflet in {lang}", { lang: (LEAF[e.leaflet.language] || {}).name || String(e.leaflet.language || "") }))}</span>`;
   return "";
@@ -2795,13 +2850,763 @@ function logExtra(e) {
 // Test hook for the safety checks and automated tests.
 window.PS_TEST = { i18nKey: i18nKey, trText: trText, parseNote: parseNote, scrubIdentifiers: scrubIdentifiers, fromAI: fromAI, parseCSV: parseCSV, runValidation: runValidation, guessMap: guessMap, identifierCheck: identifierCheck, syntheticCSV: syntheticCSV, buildLeaflet: buildLeaflet, networkRows: networkRows, captureMetaOf: captureMetaOf, captureGateError: captureGateError };
 
+// ---------- v0.7: simulated FSE, local resistance model (simulated data), Patient Agent and adherence ----------
+
+// Local resistance model trained offline on SIMULATED territorial data (see model card). Never real districts.
+const LOCAL_AMR = {"version":"local-amr-sim-0.1","simulated":true,"seed":20261212,"note":"Simulated territorial data. Illustrates the method; says nothing about real districts.","districts":[{"id":"A","name":"District A","population":182000},{"id":"B","name":"District B","population":96000},{"id":"C","name":"District C","population":241000},{"id":"D","name":"District D","population":128000},{"id":"E","name":"District E","population":75000},{"id":"F","name":"District F","population":205000},{"id":"G","name":"District G","population":113000},{"id":"H","name":"District H","population":158000},{"id":"I","name":"District I","population":88000},{"id":"J","name":"District J","population":134000},{"id":"K","name":"District K","population":219000},{"id":"L","name":"District L","population":67000},{"id":"M","name":"District M","population":146000},{"id":"N","name":"District N","population":101000},{"id":"O","name":"District O","population":173000},{"id":"P","name":"District P","population":92000},{"id":"Q","name":"District Q","population":120000},{"id":"R","name":"District R","population":197000},{"id":"S","name":"District S","population":81000},{"id":"T","name":"District T","population":139000}],"next_quarter":"2026Q1","series_quarters":["2024Q1","2024Q2","2024Q3","2024Q4","2025Q1","2025Q2","2025Q3","2025Q4"],"train":"2020Q1-2024Q4","test":"2025Q1-2025Q4","combos":[{"id":"gas_mac","pathogen":"S. pyogenes","site":"respiratory","antibiotic":"Macrolides","driver":"Macrolides","coef":{"b0":-1.481,"b1":0.4944,"b2":0.3599,"b3":0.0256},"or_doubling_model":1.409,"metrics":{"test_quarters":"2025Q1-2025Q4","test_isolates":3556,"mae_pp_model":3.5,"mae_pp_last_year":3.85,"mae_pp_network_mean":3.72,"log_loss":0.2743,"brier":0.0724,"predicted_rate":0.0877,"observed_rate":0.0787},"next":[{"d":"A","x1":0.4098,"x2":-3.1422,"x3":1.0,"p":0.0844,"rate_last_year":0.0407,"tests_last_year":221,"ddd_last_year":4.33,"series":[0.1224,0.125,0.0968,0.0233,0.0179,0.0,0.0862,0.0517]},{"d":"B","x1":-0.1999,"x2":-2.01,"x3":1.0,"p":0.093,"rate_last_year":0.1192,"tests_last_year":151,"ddd_last_year":2.35,"series":[0.0,0.0652,0.0303,0.0303,0.1714,0.087,0.2059,0.0278]},{"d":"C","x1":0.085,"x2":-2.0163,"x3":1.0,"p":0.1054,"rate_last_year":0.1181,"tests_last_year":254,"ddd_last_year":3.13,"series":[0.08,0.0625,0.1791,0.1406,0.1,0.1205,0.1212,0.1273]},{"d":"D","x1":-0.8476,"x2":-2.6948,"x3":1.0,"p":0.055,"rate_last_year":0.0629,"tests_last_year":159,"ddd_last_year":1.23,"series":[0.0606,0.1,0.0217,0.0526,0.0256,0.1389,0.0732,0.0233]},{"d":"E","x1":0.1211,"x2":-2.1533,"x3":1.0,"p":0.1024,"rate_last_year":0.1048,"tests_last_year":124,"ddd_last_year":3.25,"series":[0.2963,0.0526,0.1111,0.037,0.0714,0.2143,0.0571,0.0909]},{"d":"F","x1":-0.67,"x2":-2.9171,"x3":1.0,"p":0.0554,"rate_last_year":0.0508,"tests_last_year":236,"ddd_last_year":1.47,"series":[0.0189,0.0556,0.0755,0.1064,0.0833,0.0141,0.04,0.0698]},{"d":"G","x1":0.2197,"x2":-2.3133,"x3":1.0,"p":0.1016,"rate_last_year":0.0903,"tests_last_year":155,"ddd_last_year":3.58,"series":[0.0417,0.0,0.125,0.0667,0.1613,0.0698,0.0811,0.0682]},{"d":"H","x1":-0.7835,"x2":-2.8192,"x3":1.0,"p":0.0543,"rate_last_year":0.0558,"tests_last_year":197,"ddd_last_year":1.31,"series":[0.0,0.0625,0.0408,0.0893,0.0943,0.0714,0.0213,0.0244]},{"d":"I","x1":-0.2456,"x2":-2.3133,"x3":1.0,"p":0.0825,"rate_last_year":0.0903,"tests_last_year":155,"ddd_last_year":2.25,"series":[0.0455,0.0,0.15,0.1778,0.0811,0.1,0.1163,0.0571]},{"d":"J","x1":0.1269,"x2":-2.1123,"x3":1.0,"p":0.1041,"rate_last_year":0.1086,"tests_last_year":175,"ddd_last_year":3.26,"series":[0.0968,0.2083,0.1333,0.1136,0.0943,0.0833,0.1875,0.0952]},{"d":"K","x1":0.2571,"x2":-2.1161,"x3":1.0,"p":0.1101,"rate_last_year":0.108,"tests_last_year":250,"ddd_last_year":3.72,"series":[0.0926,0.1607,0.102,0.0476,0.1304,0.0833,0.1429,0.0769]},{"d":"L","x1":0.3919,"x2":-2.2709,"x3":1.0,"p":0.1112,"rate_last_year":0.094,"tests_last_year":149,"ddd_last_year":4.25,"series":[0.0526,0.12,0.1389,0.0714,0.0938,0.0811,0.0698,0.1351]},{"d":"M","x1":-0.3828,"x2":-2.3228,"x3":1.0,"p":0.0772,"rate_last_year":0.0895,"tests_last_year":190,"ddd_last_year":1.96,"series":[0.0377,0.0238,0.1064,0.0588,0.0976,0.1731,0.0545,0.0238]},{"d":"N","x1":-0.2196,"x2":-3.4482,"x3":1.0,"p":0.0571,"rate_last_year":0.0294,"tests_last_year":136,"ddd_last_year":2.31,"series":[0.1154,0.1111,0.0556,0.0652,0.08,0.0588,0.0,0.0]},{"d":"O","x1":-0.1528,"x2":-2.8706,"x3":1.0,"p":0.0715,"rate_last_year":0.0531,"tests_last_year":207,"ddd_last_year":2.47,"series":[0.1481,0.0,0.0566,0.0833,0.0364,0.0612,0.0714,0.0426]},{"d":"P","x1":0.6556,"x2":-2.2038,"x3":1.0,"p":0.1274,"rate_last_year":0.1,"tests_last_year":140,"ddd_last_year":5.54,"series":[0.1562,0.1613,0.1053,0.1724,0.1579,0.0789,0.0625,0.0938]},{"d":"Q","x1":-0.3659,"x2":-2.9777,"x3":1.0,"p":0.0625,"rate_last_year":0.0476,"tests_last_year":147,"ddd_last_year":1.99,"series":[0.093,0.0303,0.0698,0.0312,0.0,0.0541,0.0909,0.0513]},{"d":"R","x1":-0.6437,"x2":-3.8347,"x3":1.0,"p":0.0409,"rate_last_year":0.02,"tests_last_year":200,"ddd_last_year":1.51,"series":[0.1475,0.0952,0.1296,0.0476,0.0357,0.0,0.0189,0.0213]},{"d":"S","x1":0.2453,"x2":-2.1876,"x3":1.0,"p":0.107,"rate_last_year":0.1016,"tests_last_year":128,"ddd_last_year":3.67,"series":[0.0741,0.125,0.1562,0.1111,0.1,0.1212,0.1333,0.04]},{"d":"T","x1":0.3058,"x2":-2.1552,"x3":1.0,"p":0.1111,"rate_last_year":0.1044,"tests_last_year":182,"ddd_last_year":3.9,"series":[0.225,0.1087,0.0784,0.075,0.125,0.122,0.1081,0.0714]}],"true_beta":0.55},{"id":"spn_mac","pathogen":"S. pneumoniae","site":"respiratory","antibiotic":"Macrolides","driver":"Macrolides","coef":{"b0":-0.6098,"b1":0.3528,"b2":0.4229,"b3":0.1003},"or_doubling_model":1.277,"metrics":{"test_quarters":"2025Q1-2025Q4","test_isolates":2914,"mae_pp_model":6.26,"mae_pp_last_year":7.16,"mae_pp_network_mean":7.0,"log_loss":0.5642,"brier":0.1888,"predicted_rate":0.2672,"observed_rate":0.2553},"next":[{"d":"A","x1":0.4098,"x2":-0.9831,"x3":1.0,"p":0.3142,"rate_last_year":0.2727,"tests_last_year":154,"ddd_last_year":4.33,"series":[0.3488,0.225,0.2286,0.2368,0.25,0.3056,0.3056,0.2391]},{"d":"B","x1":-0.1999,"x2":-1.0017,"x3":1.0,"p":0.2682,"rate_last_year":0.269,"tests_last_year":145,"ddd_last_year":2.35,"series":[0.2069,0.1795,0.2439,0.2105,0.4324,0.2812,0.1622,0.2051]},{"d":"C","x1":0.085,"x2":-0.8035,"x3":1.0,"p":0.3059,"rate_last_year":0.3103,"tests_last_year":203,"ddd_last_year":3.13,"series":[0.3191,0.4074,0.3333,0.3585,0.25,0.3929,0.3571,0.2128]},{"d":"D","x1":-0.8476,"x2":-1.3617,"x3":1.0,"p":0.2003,"rate_last_year":0.2026,"tests_last_year":153,"ddd_last_year":1.23,"series":[0.2581,0.2195,0.1034,0.2647,0.3438,0.2045,0.1333,0.1562]},{"d":"E","x1":0.1211,"x2":-1.1485,"x3":1.0,"p":0.2784,"rate_last_year":0.2403,"tests_last_year":129,"ddd_last_year":3.25,"series":[0.4074,0.4,0.1034,0.3333,0.2941,0.2188,0.1613,0.2812]},{"d":"F","x1":-0.67,"x2":-1.6021,"x3":1.0,"p":0.1941,"rate_last_year":0.1657,"tests_last_year":181,"ddd_last_year":1.47,"series":[0.2045,0.2857,0.2286,0.119,0.1538,0.2273,0.1458,0.1351]},{"d":"G","x1":0.2197,"x2":-0.8561,"x3":1.0,"p":0.3113,"rate_last_year":0.2993,"tests_last_year":147,"ddd_last_year":3.58,"series":[0.2564,0.3056,0.1579,0.275,0.2857,0.3514,0.25,0.3125]},{"d":"H","x1":-0.7835,"x2":-1.3784,"x3":1.0,"p":0.2028,"rate_last_year":0.2,"tests_last_year":170,"ddd_last_year":1.31,"series":[0.1053,0.1622,0.2143,0.2368,0.2979,0.1556,0.1622,0.1707]},{"d":"I","x1":-0.2456,"x2":-1.0977,"x3":1.0,"p":0.2572,"rate_last_year":0.25,"tests_last_year":120,"ddd_last_year":2.25,"series":[0.2903,0.28,0.2174,0.25,0.2917,0.1786,0.3333,0.2105]},{"d":"J","x1":0.1269,"x2":-0.9397,"x3":1.0,"p":0.2969,"rate_last_year":0.2817,"tests_last_year":142,"ddd_last_year":3.26,"series":[0.3667,0.3784,0.36,0.4545,0.2857,0.303,0.2759,0.2632]},{"d":"K","x1":0.2571,"x2":-0.9708,"x3":1.0,"p":0.3038,"rate_last_year":0.2751,"tests_last_year":189,"ddd_last_year":3.72,"series":[0.3478,0.4118,0.3774,0.4359,0.32,0.3125,0.2727,0.1915]},{"d":"L","x1":0.3919,"x2":-0.6181,"x3":1.0,"p":0.3469,"rate_last_year":0.3542,"tests_last_year":96,"ddd_last_year":4.25,"series":[0.25,0.1852,0.28,0.3333,0.35,0.2963,0.6296,0.0909]},{"d":"M","x1":-0.3828,"x2":-0.8561,"x3":1.0,"p":0.2677,"rate_last_year":0.2993,"tests_last_year":147,"ddd_last_year":1.96,"series":[0.2679,0.2051,0.3,0.2766,0.3514,0.2558,0.2,0.3784]},{"d":"N","x1":-0.2196,"x2":-1.031,"x3":1.0,"p":0.2644,"rate_last_year":0.2632,"tests_last_year":114,"ddd_last_year":2.31,"series":[0.3056,0.2778,0.2444,0.3333,0.3214,0.2424,0.2917,0.2069]},{"d":"O","x1":-0.1528,"x2":-1.4372,"x3":1.0,"p":0.2366,"rate_last_year":0.1905,"tests_last_year":168,"ddd_last_year":2.47,"series":[0.2222,0.1818,0.2708,0.35,0.225,0.2619,0.0811,0.1837]},{"d":"P","x1":0.6556,"x2":-0.7197,"x3":1.0,"p":0.3583,"rate_last_year":0.3302,"tests_last_year":106,"ddd_last_year":5.54,"series":[0.2692,0.2759,0.303,0.3333,0.2917,0.4783,0.1892,0.4545]},{"d":"Q","x1":-0.3659,"x2":-0.8309,"x3":1.0,"p":0.2709,"rate_last_year":0.3051,"tests_last_year":118,"ddd_last_year":1.99,"series":[0.1923,0.3514,0.3333,0.3243,0.25,0.3913,0.2308,0.3929]},{"d":"R","x1":-0.6437,"x2":-1.6349,"x3":1.0,"p":0.1934,"rate_last_year":0.1611,"tests_last_year":180,"ddd_last_year":1.51,"series":[0.2889,0.0909,0.0769,0.1786,0.119,0.0816,0.1698,0.3056]},{"d":"S","x1":0.2453,"x2":-0.9912,"x3":1.0,"p":0.3011,"rate_last_year":0.2712,"tests_last_year":118,"ddd_last_year":3.67,"series":[0.3333,0.3333,0.3438,0.25,0.2778,0.25,0.3077,0.25]},{"d":"T","x1":0.3058,"x2":-1.0034,"x3":1.0,"p":0.3045,"rate_last_year":0.2687,"tests_last_year":134,"ddd_last_year":3.9,"series":[0.3,0.234,0.2963,0.2895,0.2955,0.2308,0.2286,0.3103]}],"true_beta":0.45},{"id":"spn_pen","pathogen":"S. pneumoniae","site":"respiratory","antibiotic":"Penicillin (non-susceptible)","driver":"Amoxicillin / penicillins + Amoxicillin-clavulanate + Cephalosporins","coef":{"b0":-1.2503,"b1":0.0321,"b2":0.3998,"b3":-0.0552},"or_doubling_model":1.022,"metrics":{"test_quarters":"2025Q1-2025Q4","test_isolates":2978,"mae_pp_model":4.73,"mae_pp_last_year":4.95,"mae_pp_network_mean":4.57,"log_loss":0.3589,"brier":0.1023,"predicted_rate":0.1054,"observed_rate":0.1155},"next":[{"d":"A","x1":0.1607,"x2":-2.0034,"x3":1.0,"p":0.109,"rate_last_year":0.1189,"tests_last_year":185,"ddd_last_year":13.76,"series":[0.0488,0.0938,0.0588,0.122,0.1091,0.1489,0.0571,0.1458]},{"d":"B","x1":0.1209,"x2":-2.4118,"x3":1.0,"p":0.094,"rate_last_year":0.0811,"tests_last_year":111,"ddd_last_year":13.22,"series":[0.125,0.0968,0.1429,0.0714,0.0,0.1333,0.15,0.087]},{"d":"C","x1":-0.1147,"x2":-2.0352,"x3":1.0,"p":0.1069,"rate_last_year":0.1156,"tests_last_year":225,"ddd_last_year":10.45,"series":[0.1667,0.1163,0.0811,0.0541,0.1045,0.0517,0.1455,0.1778]},{"d":"D","x1":0.0905,"x2":-1.7811,"x3":1.0,"p":0.1177,"rate_last_year":0.145,"tests_last_year":131,"ddd_last_year":12.83,"series":[0.0256,0.0357,0.1429,0.1714,0.1053,0.1364,0.1935,0.15]},{"d":"E","x1":-0.1383,"x2":-1.7094,"x3":1.0,"p":0.1199,"rate_last_year":0.1545,"tests_last_year":123,"ddd_last_year":10.2,"series":[0.125,0.15,0.0513,0.1667,0.0714,0.0571,0.1429,0.3438]},{"d":"F","x1":0.0064,"x2":-1.8203,"x3":1.0,"p":0.1158,"rate_last_year":0.1399,"tests_last_year":193,"ddd_last_year":11.79,"series":[0.1277,0.1458,0.087,0.1739,0.14,0.1887,0.06,0.175]},{"d":"G","x1":-0.3996,"x2":-2.4015,"x3":1.0,"p":0.0929,"rate_last_year":0.0821,"tests_last_year":134,"ddd_last_year":7.86,"series":[0.1071,0.12,0.0789,0.0833,0.1111,0.0732,0.05,0.1154]},{"d":"H","x1":0.2067,"x2":-2.537,"x3":1.0,"p":0.09,"rate_last_year":0.0723,"tests_last_year":166,"ddd_last_year":14.41,"series":[0.0222,0.129,0.0263,0.1212,0.1429,0.0682,0.0385,0.0571]},{"d":"I","x1":0.3707,"x2":-1.8809,"x3":1.0,"p":0.1145,"rate_last_year":0.1328,"tests_last_year":128,"ddd_last_year":16.98,"series":[0.0938,0.2069,0.1429,0.0938,0.2051,0.0769,0.129,0.0938]},{"d":"J","x1":-0.4705,"x2":-2.1082,"x3":1.0,"p":0.1031,"rate_last_year":0.1081,"tests_last_year":148,"ddd_last_year":7.32,"series":[0.0541,0.1905,0.125,0.0769,0.0909,0.1429,0.05,0.1489]},{"d":"K","x1":0.2017,"x2":-1.9418,"x3":1.0,"p":0.1115,"rate_last_year":0.1257,"tests_last_year":191,"ddd_last_year":14.34,"series":[0.1282,0.1321,0.0952,0.05,0.093,0.0784,0.1176,0.2174]},{"d":"L","x1":-0.1343,"x2":-2.4671,"x3":1.0,"p":0.0914,"rate_last_year":0.0769,"tests_last_year":117,"ddd_last_year":10.25,"series":[0.0435,0.1379,0.125,0.1034,0.04,0.069,0.1071,0.0857]},{"d":"M","x1":-0.4754,"x2":-1.84,"x3":1.0,"p":0.1134,"rate_last_year":0.1377,"tests_last_year":138,"ddd_last_year":7.28,"series":[0.1053,0.1667,0.125,0.1702,0.1143,0.1081,0.1212,0.2121]},{"d":"N","x1":0.1744,"x2":-2.3775,"x3":1.0,"p":0.0953,"rate_last_year":0.084,"tests_last_year":131,"ddd_last_year":13.95,"series":[0.1111,0.0625,0.1875,0.1333,0.0294,0.1351,0.1034,0.0645]},{"d":"O","x1":-0.1375,"x2":-1.7237,"x3":1.0,"p":0.1193,"rate_last_year":0.1522,"tests_last_year":184,"ddd_last_year":10.21,"series":[0.0286,0.1042,0.0263,0.0444,0.1154,0.1944,0.1373,0.1778]},{"d":"P","x1":-0.3879,"x2":-2.1323,"x3":1.0,"p":0.1024,"rate_last_year":0.1057,"tests_last_year":123,"ddd_last_year":7.95,"series":[0.0588,0.0,0.1081,0.0741,0.027,0.2258,0.0769,0.1034]},{"d":"Q","x1":0.0261,"x2":-2.2388,"x3":1.0,"p":0.0998,"rate_last_year":0.0957,"tests_last_year":115,"ddd_last_year":12.03,"series":[0.0857,0.2414,0.0889,0.0789,0.0968,0.0625,0.125,0.1071]},{"d":"R","x1":0.2277,"x2":-2.2964,"x3":1.0,"p":0.0983,"rate_last_year":0.0909,"tests_last_year":187,"ddd_last_year":14.71,"series":[0.0769,0.1064,0.0185,0.0667,0.1667,0.0417,0.0222,0.1346]},{"d":"S","x1":0.1755,"x2":-1.939,"x3":1.0,"p":0.1115,"rate_last_year":0.1261,"tests_last_year":111,"ddd_last_year":13.97,"series":[0.0882,0.1538,0.2083,0.125,0.0303,0.2143,0.1304,0.1481]},{"d":"T","x1":-0.0766,"x2":-1.7734,"x3":1.0,"p":0.1174,"rate_last_year":0.146,"tests_last_year":137,"ddd_last_year":10.85,"series":[0.1905,0.0938,0.125,0.2326,0.2195,0.0833,0.1,0.1667]}],"true_beta":0.4},{"id":"eco_fq","pathogen":"E. coli","site":"urinary","antibiotic":"Fluoroquinolones","driver":"Fluoroquinolones","coef":{"b0":-0.2021,"b1":0.2149,"b2":0.7404,"b3":-0.0009},"or_doubling_model":1.161,"metrics":{"test_quarters":"2025Q1-2025Q4","test_isolates":14977,"mae_pp_model":3.16,"mae_pp_last_year":3.11,"mae_pp_network_mean":5.09,"log_loss":0.606,"brier":0.208,"predicted_rate":0.3049,"observed_rate":0.3009},"next":[{"d":"A","x1":-0.507,"x2":-1.1131,"x3":1.0,"p":0.243,"rate_last_year":0.247,"tests_last_year":846,"ddd_last_year":0.86,"series":[0.2915,0.2477,0.2837,0.25,0.2385,0.2136,0.2775,0.2613]},{"d":"B","x1":0.0939,"x2":-1.306,"x3":1.0,"p":0.2405,"rate_last_year":0.2126,"tests_last_year":635,"ddd_last_year":1.57,"series":[0.225,0.2258,0.2336,0.2531,0.2121,0.1533,0.2096,0.2745]},{"d":"C","x1":0.5387,"x2":-0.3854,"x3":1.0,"p":0.4079,"rate_last_year":0.4052,"tests_last_year":1034,"ddd_last_year":2.46,"series":[0.3706,0.3543,0.3797,0.4101,0.3901,0.4192,0.3923,0.4221]},{"d":"D","x1":-0.7493,"x2":-1.1218,"x3":1.0,"p":0.2324,"rate_last_year":0.2454,"tests_last_year":701,"ddd_last_year":0.68,"series":[0.3138,0.234,0.189,0.1916,0.2455,0.2299,0.2629,0.2432]},{"d":"E","x1":0.0141,"x2":-0.7694,"x3":1.0,"p":0.3166,"rate_last_year":0.3167,"tests_last_year":562,"ddd_last_year":1.45,"series":[0.3292,0.2929,0.3,0.2661,0.295,0.3446,0.3041,0.3228]},{"d":"F","x1":0.7263,"x2":-0.7092,"x3":1.0,"p":0.3608,"rate_last_year":0.3299,"tests_last_year":967,"ddd_last_year":2.96,"series":[0.3347,0.4093,0.3665,0.4274,0.3855,0.2941,0.3454,0.2903]},{"d":"G","x1":0.1998,"x2":-0.709,"x3":1.0,"p":0.3352,"rate_last_year":0.33,"tests_last_year":697,"ddd_last_year":1.75,"series":[0.4114,0.4321,0.3693,0.3467,0.3187,0.3333,0.3145,0.3533]},{"d":"H","x1":0.529,"x2":-0.334,"x3":1.0,"p":0.4166,"rate_last_year":0.4179,"tests_last_year":761,"ddd_last_year":2.43,"series":[0.3365,0.3585,0.3869,0.3131,0.4185,0.3904,0.4471,0.4121]},{"d":"I","x1":-0.8447,"x2":-1.3009,"x3":1.0,"p":0.2063,"rate_last_year":0.2134,"tests_last_year":567,"ddd_last_year":0.62,"series":[0.2026,0.227,0.2652,0.2819,0.1825,0.2748,0.2532,0.1474]},{"d":"J","x1":0.0712,"x2":-0.8273,"x3":1.0,"p":0.31,"rate_last_year":0.3042,"tests_last_year":733,"ddd_last_year":1.54,"series":[0.3462,0.3467,0.3168,0.2931,0.32,0.2965,0.303,0.2981]},{"d":"K","x1":-0.1402,"x2":-1.0283,"x3":1.0,"p":0.27,"rate_last_year":0.2633,"tests_last_year":999,"ddd_last_year":1.25,"series":[0.3154,0.308,0.307,0.2472,0.2586,0.2932,0.2275,0.27]},{"d":"L","x1":-0.5155,"x2":-0.9566,"x3":1.0,"p":0.2646,"rate_last_year":0.2774,"tests_last_year":566,"ddd_last_year":0.86,"series":[0.3191,0.2464,0.3193,0.2968,0.2761,0.2925,0.2958,0.2448]},{"d":"M","x1":-0.342,"x2":-0.7682,"x3":1.0,"p":0.3004,"rate_last_year":0.3169,"tests_last_year":773,"ddd_last_year":1.02,"series":[0.4197,0.3743,0.3068,0.3046,0.3636,0.3043,0.3223,0.2822]},{"d":"N","x1":-0.1858,"x2":-0.9275,"x3":1.0,"p":0.283,"rate_last_year":0.2833,"tests_last_year":660,"ddd_last_year":1.19,"series":[0.3714,0.2229,0.3161,0.3268,0.3353,0.3025,0.25,0.2411]},{"d":"O","x1":-0.9755,"x2":-1.1366,"x3":1.0,"p":0.222,"rate_last_year":0.2427,"tests_last_year":853,"ddd_last_year":0.54,"series":[0.2577,0.2036,0.2018,0.2877,0.2319,0.2283,0.2655,0.2438]},{"d":"P","x1":0.0833,"x2":-0.5971,"x3":1.0,"p":0.3482,"rate_last_year":0.3553,"tests_last_year":636,"ddd_last_year":1.56,"series":[0.2517,0.2867,0.3234,0.3714,0.3383,0.3515,0.3029,0.4294]},{"d":"Q","x1":0.3846,"x2":-0.6299,"x3":1.0,"p":0.3574,"rate_last_year":0.3478,"tests_last_year":762,"ddd_last_year":2.11,"series":[0.3742,0.4536,0.4067,0.3454,0.3367,0.3781,0.3439,0.3295]},{"d":"R","x1":-0.295,"x2":-1.0158,"x3":1.0,"p":0.2653,"rate_last_year":0.2657,"tests_last_year":877,"ddd_last_year":1.07,"series":[0.2551,0.2975,0.1786,0.2066,0.2545,0.25,0.2252,0.3365]},{"d":"S","x1":-0.1916,"x2":-0.9648,"x3":1.0,"p":0.2772,"rate_last_year":0.2757,"tests_last_year":544,"ddd_last_year":1.18,"series":[0.2685,0.256,0.2759,0.2282,0.1984,0.2792,0.2889,0.3333]},{"d":"T","x1":0.0944,"x2":-0.7959,"x3":1.0,"p":0.3161,"rate_last_year":0.3109,"tests_last_year":804,"ddd_last_year":1.57,"series":[0.2898,0.3294,0.3724,0.3299,0.2811,0.3111,0.3484,0.2948]}],"true_beta":0.5},{"id":"eco_sxt","pathogen":"E. coli","site":"urinary","antibiotic":"Co-trimoxazole","driver":"Co-trimoxazole","coef":{"b0":-0.3828,"b1":0.1859,"b2":0.6234,"b3":0.0095},"or_doubling_model":1.138,"metrics":{"test_quarters":"2025Q1-2025Q4","test_isolates":14917,"mae_pp_model":2.93,"mae_pp_last_year":2.94,"mae_pp_network_mean":4.13,"log_loss":0.5663,"brier":0.1895,"predicted_rate":0.2586,"observed_rate":0.2568},"next":[{"d":"A","x1":-0.3603,"x2":-1.2627,"x3":1.0,"p":0.2266,"rate_last_year":0.2203,"tests_last_year":885,"ddd_last_year":0.5,"series":[0.2773,0.3261,0.2851,0.2694,0.1905,0.2111,0.287,0.1967]},{"d":"B","x1":0.3309,"x2":-0.7639,"x3":1.0,"p":0.3126,"rate_last_year":0.3182,"tests_last_year":638,"ddd_last_year":0.99,"series":[0.3969,0.3643,0.3515,0.3041,0.3614,0.2956,0.3195,0.2917]},{"d":"C","x1":-0.2218,"x2":-1.0276,"x3":1.0,"p":0.2582,"rate_last_year":0.2636,"tests_last_year":1013,"ddd_last_year":0.57,"series":[0.2923,0.2922,0.2279,0.2407,0.2642,0.2419,0.2629,0.2836]},{"d":"D","x1":-0.0338,"x2":-1.087,"x3":1.0,"p":0.2578,"rate_last_year":0.2521,"tests_last_year":698,"ddd_last_year":0.69,"series":[0.2765,0.3297,0.2881,0.2444,0.2604,0.2865,0.2288,0.2283]},{"d":"E","x1":0.0796,"x2":-1.2768,"x3":1.0,"p":0.2397,"rate_last_year":0.2178,"tests_last_year":583,"ddd_last_year":0.77,"series":[0.1854,0.2993,0.1761,0.1854,0.1655,0.1765,0.2566,0.2734]},{"d":"F","x1":0.3151,"x2":-0.6281,"x3":1.0,"p":0.3304,"rate_last_year":0.3484,"tests_last_year":910,"ddd_last_year":0.98,"series":[0.3839,0.3915,0.3234,0.3464,0.3493,0.3391,0.3581,0.3476]},{"d":"G","x1":0.2801,"x2":-0.7382,"x3":1.0,"p":0.314,"rate_last_year":0.3238,"tests_last_year":664,"ddd_last_year":0.95,"series":[0.2857,0.2327,0.2984,0.3333,0.3152,0.2513,0.4012,0.34]},{"d":"H","x1":-0.446,"x2":-1.0359,"x3":1.0,"p":0.2494,"rate_last_year":0.262,"tests_last_year":752,"ddd_last_year":0.46,"series":[0.3163,0.2222,0.3492,0.2281,0.2211,0.3148,0.2732,0.25]},{"d":"I","x1":-0.1585,"x2":-1.2545,"x3":1.0,"p":0.2342,"rate_last_year":0.2217,"tests_last_year":645,"ddd_last_year":0.61,"series":[0.2342,0.275,0.2838,0.2289,0.2323,0.2189,0.2342,0.2025]},{"d":"J","x1":0.3183,"x2":-1.2049,"x3":1.0,"p":0.2563,"rate_last_year":0.2305,"tests_last_year":768,"ddd_last_year":0.98,"series":[0.2343,0.224,0.234,0.2412,0.2135,0.2319,0.2527,0.224]},{"d":"K","x1":-0.3427,"x2":-1.097,"x3":1.0,"p":0.2458,"rate_last_year":0.2503,"tests_last_year":939,"ddd_last_year":0.51,"series":[0.1958,0.2273,0.2267,0.2581,0.2308,0.2373,0.2523,0.2851]},{"d":"L","x1":0.5425,"x2":-0.7699,"x3":1.0,"p":0.3203,"rate_last_year":0.3169,"tests_last_year":549,"ddd_last_year":1.23,"series":[0.2431,0.2656,0.3704,0.3791,0.3649,0.3,0.2636,0.331]},{"d":"M","x1":-0.8277,"x2":-1.3502,"x3":1.0,"p":0.2028,"rate_last_year":0.2056,"tests_last_year":788,"ddd_last_year":0.31,"series":[0.1546,0.1832,0.1988,0.212,0.1837,0.196,0.2732,0.1709]},{"d":"N","x1":-0.5736,"x2":-1.4036,"x3":1.0,"p":0.2051,"rate_last_year":0.1969,"tests_last_year":640,"ddd_last_year":0.4,"series":[0.1923,0.179,0.1467,0.2105,0.1839,0.2012,0.2242,0.1752]},{"d":"O","x1":0.2847,"x2":-0.9489,"x3":1.0,"p":0.2866,"rate_last_year":0.2792,"tests_last_year":856,"ddd_last_year":0.95,"series":[0.2822,0.2632,0.285,0.2353,0.2534,0.2804,0.2844,0.3]},{"d":"P","x1":0.0731,"x2":-1.1691,"x3":1.0,"p":0.2519,"rate_last_year":0.2369,"tests_last_year":629,"ddd_last_year":0.77,"series":[0.2747,0.2604,0.2697,0.3129,0.2256,0.2564,0.2517,0.2152]},{"d":"Q","x1":0.5329,"x2":-1.0731,"x3":1.0,"p":0.2802,"rate_last_year":0.2548,"tests_last_year":730,"ddd_last_year":1.22,"series":[0.2798,0.1965,0.2486,0.2961,0.2191,0.265,0.2842,0.2485]},{"d":"R","x1":-0.0272,"x2":-0.9434,"x3":1.0,"p":0.2756,"rate_last_year":0.2803,"tests_last_year":899,"ddd_last_year":0.7,"series":[0.247,0.2911,0.25,0.2284,0.274,0.3022,0.275,0.2698]},{"d":"S","x1":-0.3749,"x2":-1.1479,"x3":1.0,"p":0.2389,"rate_last_year":0.2408,"tests_last_year":623,"ddd_last_year":0.49,"series":[0.2286,0.25,0.2482,0.2105,0.1761,0.25,0.2293,0.3041]},{"d":"T","x1":-1.2126,"x2":-1.3984,"x3":1.0,"p":0.1869,"rate_last_year":0.1977,"tests_last_year":708,"ddd_last_year":0.21,"series":[0.2062,0.1459,0.1758,0.2394,0.2528,0.1739,0.2162,0.1429]}],"true_beta":0.3},{"id":"eco_amc","pathogen":"E. coli","site":"urinary","antibiotic":"Amoxicillin-clavulanate","driver":"Amoxicillin-clavulanate","coef":{"b0":-0.2228,"b1":0.1441,"b2":0.752,"b3":-0.0141},"or_doubling_model":1.105,"metrics":{"test_quarters":"2025Q1-2025Q4","test_isolates":15138,"mae_pp_model":2.72,"mae_pp_last_year":2.65,"mae_pp_network_mean":3.8,"log_loss":0.5917,"brier":0.2012,"predicted_rate":0.2783,"observed_rate":0.281},"next":[{"d":"A","x1":-0.1724,"x2":-1.0857,"x3":1.0,"p":0.2538,"rate_last_year":0.2523,"tests_last_year":872,"ddd_last_year":4.43,"series":[0.2094,0.2222,0.1944,0.2356,0.2591,0.2598,0.2387,0.2522]},{"d":"B","x1":0.5388,"x2":-0.8971,"x3":1.0,"p":0.3028,"rate_last_year":0.2897,"tests_last_year":680,"ddd_last_year":9.02,"series":[0.2744,0.3064,0.3889,0.2157,0.3216,0.2623,0.2814,0.2956]},{"d":"C","x1":-0.5639,"x2":-1.0067,"x3":1.0,"p":0.2544,"rate_last_year":0.2676,"tests_last_year":1024,"ddd_last_year":2.99,"series":[0.2159,0.2429,0.2311,0.2191,0.2367,0.2609,0.3108,0.262]},{"d":"D","x1":-0.344,"x2":-0.7096,"x3":1.0,"p":0.3057,"rate_last_year":0.33,"tests_last_year":694,"ddd_last_year":3.73,"series":[0.3011,0.36,0.297,0.3258,0.3503,0.2928,0.3669,0.3114]},{"d":"E","x1":-0.0785,"x2":-1.1129,"x3":1.0,"p":0.2525,"rate_last_year":0.2471,"tests_last_year":607,"ddd_last_year":4.86,"series":[0.2308,0.1879,0.2388,0.3023,0.2639,0.2466,0.2519,0.2308]},{"d":"F","x1":-0.1347,"x2":-0.7891,"x3":1.0,"p":0.2995,"rate_last_year":0.3125,"tests_last_year":944,"ddd_last_year":4.6,"series":[0.313,0.3256,0.3319,0.3004,0.2851,0.3417,0.313,0.3111]},{"d":"G","x1":-0.5175,"x2":-1.2778,"x3":1.0,"p":0.2188,"rate_last_year":0.2176,"tests_last_year":717,"ddd_last_year":3.14,"series":[0.227,0.1627,0.2222,0.2737,0.2346,0.2147,0.2203,0.2011]},{"d":"H","x1":0.4187,"x2":-0.7015,"x3":1.0,"p":0.3309,"rate_last_year":0.3317,"tests_last_year":826,"ddd_last_year":8.0,"series":[0.3014,0.2958,0.2951,0.3757,0.344,0.3158,0.3134,0.3502]},{"d":"I","x1":0.6038,"x2":-0.8043,"x3":1.0,"p":0.3198,"rate_last_year":0.3093,"tests_last_year":624,"ddd_last_year":9.62,"series":[0.2676,0.3014,0.3448,0.4167,0.2883,0.3185,0.2792,0.3488]},{"d":"J","x1":-0.3051,"x2":-0.7822,"x3":1.0,"p":0.2954,"rate_last_year":0.314,"tests_last_year":691,"ddd_last_year":3.88,"series":[0.2727,0.25,0.25,0.2333,0.3559,0.2814,0.2956,0.3191]},{"d":"K","x1":0.2276,"x2":-0.9861,"x3":1.0,"p":0.2797,"rate_last_year":0.2716,"tests_last_year":1005,"ddd_last_year":6.61,"series":[0.2757,0.2834,0.2689,0.2734,0.2803,0.2735,0.2744,0.2582]},{"d":"L","x1":-0.0599,"x2":-1.1897,"x3":1.0,"p":0.2423,"rate_last_year":0.233,"tests_last_year":528,"ddd_last_year":4.96,"series":[0.2119,0.2403,0.3617,0.2547,0.25,0.2117,0.2465,0.2222]},{"d":"M","x1":-0.537,"x2":-1.2704,"x3":1.0,"p":0.2193,"rate_last_year":0.2189,"tests_last_year":763,"ddd_last_year":3.08,"series":[0.2929,0.2081,0.2308,0.2235,0.2256,0.2541,0.1946,0.202]},{"d":"N","x1":-0.0214,"x2":-0.9619,"x3":1.0,"p":0.2762,"rate_last_year":0.2765,"tests_last_year":633,"ddd_last_year":5.15,"series":[0.2958,0.2448,0.2812,0.216,0.2824,0.2956,0.2671,0.2595]},{"d":"O","x1":0.0866,"x2":-0.6892,"x3":1.0,"p":0.3224,"rate_last_year":0.3345,"tests_last_year":891,"ddd_last_year":5.74,"series":[0.3951,0.3427,0.2629,0.3404,0.3696,0.3089,0.2882,0.3793]},{"d":"P","x1":-0.112,"x2":-1.1256,"x3":1.0,"p":0.2498,"rate_last_year":0.2447,"tests_last_year":617,"ddd_last_year":4.7,"series":[0.2701,0.184,0.2258,0.2096,0.2958,0.25,0.2023,0.2391]},{"d":"Q","x1":0.4011,"x2":-0.7582,"x3":1.0,"p":0.321,"rate_last_year":0.3192,"tests_last_year":733,"ddd_last_year":7.86,"series":[0.3631,0.2321,0.3025,0.3091,0.3352,0.2872,0.3056,0.3497]},{"d":"R","x1":0.2162,"x2":-0.9453,"x3":1.0,"p":0.2856,"rate_last_year":0.2798,"tests_last_year":947,"ddd_last_year":6.53,"series":[0.254,0.2944,0.2762,0.308,0.2834,0.3194,0.3135,0.2026]},{"d":"S","x1":-0.931,"x2":-1.2365,"x3":1.0,"p":0.214,"rate_last_year":0.2247,"tests_last_year":592,"ddd_last_year":2.07,"series":[0.2119,0.1688,0.1905,0.259,0.2117,0.1747,0.2778,0.2362]},{"d":"T","x1":-0.2085,"x2":-0.8164,"x3":1.0,"p":0.293,"rate_last_year":0.3067,"tests_last_year":750,"ddd_last_year":4.27,"series":[0.3913,0.3539,0.2961,0.3795,0.3351,0.2564,0.3011,0.3351]}],"true_beta":0.35},{"id":"eco_fos","pathogen":"E. coli","site":"urinary","antibiotic":"Fosfomycin","driver":"Fosfomycin","coef":{"b0":-1.721,"b1":0.2324,"b2":0.4811,"b3":-0.109},"or_doubling_model":1.175,"metrics":{"test_quarters":"2025Q1-2025Q4","test_isolates":15175,"mae_pp_model":1.05,"mae_pp_last_year":1.14,"mae_pp_network_mean":1.18,"log_loss":0.1329,"brier":0.0287,"predicted_rate":0.0307,"observed_rate":0.0297},"next":[{"d":"A","x1":0.449,"x2":-3.6742,"x3":1.0,"p":0.0295,"rate_last_year":0.0247,"tests_last_year":890,"ddd_last_year":0.93,"series":[0.0206,0.0524,0.0438,0.0519,0.0235,0.0245,0.0327,0.0183]},{"d":"B","x1":-0.3055,"x2":-4.0096,"x3":1.0,"p":0.0213,"rate_last_year":0.0177,"tests_last_year":620,"ddd_last_year":0.44,"series":[0.02,0.007,0.0272,0.007,0.0062,0.0391,0.019,0.0116]},{"d":"C","x1":-0.1537,"x2":-3.9787,"x3":1.0,"p":0.0223,"rate_last_year":0.0183,"tests_last_year":1037,"ddd_last_year":0.51,"series":[0.0123,0.0276,0.0232,0.0107,0.0039,0.0318,0.021,0.0155]},{"d":"D","x1":-0.1424,"x2":-3.6323,"x3":1.0,"p":0.0263,"rate_last_year":0.0258,"tests_last_year":699,"ddd_last_year":0.51,"series":[0.0503,0.0208,0.0419,0.0275,0.0178,0.0132,0.0215,0.0466]},{"d":"E","x1":0.1325,"x2":-3.8343,"x3":1.0,"p":0.0255,"rate_last_year":0.0211,"tests_last_year":616,"ddd_last_year":0.68,"series":[0.014,0.0,0.0387,0.0256,0.027,0.0238,0.0,0.0311]},{"d":"F","x1":0.2888,"x2":-3.4298,"x3":1.0,"p":0.0319,"rate_last_year":0.0314,"tests_last_year":924,"ddd_last_year":0.79,"series":[0.0213,0.0509,0.0224,0.0591,0.0142,0.0251,0.0393,0.0449]},{"d":"G","x1":0.0398,"x2":-3.3985,"x3":1.0,"p":0.0306,"rate_last_year":0.0324,"tests_last_year":649,"ddd_last_year":0.62,"series":[0.0529,0.0519,0.0158,0.0649,0.0248,0.0195,0.0333,0.0489]},{"d":"H","x1":0.0651,"x2":-3.7462,"x3":1.0,"p":0.0262,"rate_last_year":0.023,"tests_last_year":825,"ddd_last_year":0.63,"series":[0.0197,0.0105,0.024,0.0096,0.0186,0.03,0.0141,0.0305]},{"d":"I","x1":0.5025,"x2":-3.0203,"x3":1.0,"p":0.0405,"rate_last_year":0.0466,"tests_last_year":622,"ddd_last_year":0.98,"series":[0.0227,0.047,0.0667,0.0458,0.0479,0.0798,0.0473,0.0069]},{"d":"J","x1":0.5327,"x2":-3.0143,"x3":1.0,"p":0.0408,"rate_last_year":0.0469,"tests_last_year":768,"ddd_last_year":1.01,"series":[0.041,0.0216,0.0529,0.0746,0.0444,0.0521,0.0567,0.0347]},{"d":"K","x1":-0.7534,"x2":-3.7589,"x3":1.0,"p":0.0216,"rate_last_year":0.0228,"tests_last_year":967,"ddd_last_year":0.28,"series":[0.0199,0.0229,0.0562,0.0343,0.0286,0.0234,0.0241,0.0154]},{"d":"L","x1":-0.3992,"x2":-3.9814,"x3":1.0,"p":0.0211,"rate_last_year":0.0182,"tests_last_year":603,"ddd_last_year":0.4,"series":[0.0,0.0252,0.0161,0.0342,0.0071,0.0253,0.0201,0.0192]},{"d":"M","x1":-0.1008,"x2":-3.4213,"x3":1.0,"p":0.0293,"rate_last_year":0.0316,"tests_last_year":790,"ddd_last_year":0.54,"series":[0.0239,0.0331,0.0419,0.0226,0.0359,0.0446,0.0305,0.0153]},{"d":"N","x1":-0.5808,"x2":-3.461,"x3":1.0,"p":0.0258,"rate_last_year":0.0304,"tests_last_year":624,"ddd_last_year":0.33,"series":[0.0408,0.0253,0.0476,0.0109,0.0299,0.039,0.036,0.0183]},{"d":"O","x1":-1.0356,"x2":-3.3749,"x3":1.0,"p":0.0243,"rate_last_year":0.0331,"tests_last_year":876,"ddd_last_year":0.21,"series":[0.0221,0.0256,0.0222,0.0268,0.0265,0.0135,0.0326,0.061]},{"d":"P","x1":-0.5374,"x2":-3.4728,"x3":1.0,"p":0.0259,"rate_last_year":0.0301,"tests_last_year":598,"ddd_last_year":0.35,"series":[0.0462,0.0432,0.0128,0.0124,0.0247,0.0308,0.0256,0.04]},{"d":"Q","x1":0.5376,"x2":-3.0693,"x3":1.0,"p":0.0399,"rate_last_year":0.0445,"tests_last_year":697,"ddd_last_year":1.01,"series":[0.0308,0.027,0.0359,0.0383,0.065,0.0473,0.0375,0.0238]},{"d":"R","x1":-1.1566,"x2":-3.828,"x3":1.0,"p":0.0191,"rate_last_year":0.0213,"tests_last_year":941,"ddd_last_year":0.19,"series":[0.0299,0.0329,0.034,0.0292,0.0093,0.0207,0.0348,0.0197]},{"d":"S","x1":0.1656,"x2":-3.1148,"x3":1.0,"p":0.0359,"rate_last_year":0.0426,"tests_last_year":587,"ddd_last_year":0.7,"series":[0.0301,0.0403,0.0328,0.04,0.0462,0.0563,0.0255,0.0429]},{"d":"T","x1":0.2469,"x2":-3.2005,"x3":1.0,"p":0.0352,"rate_last_year":0.0392,"tests_last_year":842,"ddd_last_year":0.76,"series":[0.0395,0.0368,0.0529,0.0365,0.0291,0.0362,0.0464,0.0452]}],"true_beta":0.3},{"id":"eco_nit","pathogen":"E. coli","site":"urinary","antibiotic":"Nitrofurantoin","driver":"Nitrofurantoin","coef":{"b0":-2.4348,"b1":0.0234,"b2":0.3557,"b3":-0.0835},"or_doubling_model":1.016,"metrics":{"test_quarters":"2025Q1-2025Q4","test_isolates":14905,"mae_pp_model":0.9,"mae_pp_last_year":0.96,"mae_pp_network_mean":0.93,"log_loss":0.1057,"brier":0.0215,"predicted_rate":0.0204,"observed_rate":0.022},"next":[{"d":"A","x1":0.0243,"x2":-3.9266,"x3":1.0,"p":0.0196,"rate_last_year":0.0193,"tests_last_year":880,"ddd_last_year":0.3,"series":[0.038,0.0089,0.0078,0.0239,0.0047,0.0356,0.0252,0.0099]},{"d":"B","x1":-0.1321,"x2":-3.4773,"x3":1.0,"p":0.0228,"rate_last_year":0.03,"tests_last_year":633,"ddd_last_year":0.25,"series":[0.0223,0.026,0.0373,0.0408,0.0316,0.0309,0.0132,0.0432]},{"d":"C","x1":0.1454,"x2":-4.2136,"x3":1.0,"p":0.0177,"rate_last_year":0.0145,"tests_last_year":1031,"ddd_last_year":0.33,"series":[0.0303,0.0277,0.0159,0.0296,0.0204,0.0164,0.0077,0.0141]},{"d":"D","x1":-0.6271,"x2":-3.7903,"x3":1.0,"p":0.0202,"rate_last_year":0.0221,"tests_last_year":679,"ddd_last_year":0.15,"series":[0.0387,0.0363,0.0311,0.0114,0.0118,0.0343,0.0182,0.0237]},{"d":"E","x1":-0.2323,"x2":-4.1154,"x3":1.0,"p":0.0182,"rate_last_year":0.016,"tests_last_year":562,"ddd_last_year":0.23,"series":[0.0157,0.0136,0.0133,0.0208,0.0263,0.0,0.0142,0.0229]},{"d":"F","x1":-0.4256,"x2":-3.8119,"x3":1.0,"p":0.0201,"rate_last_year":0.0216,"tests_last_year":971,"ddd_last_year":0.19,"series":[0.0169,0.0124,0.0253,0.008,0.0169,0.0181,0.0193,0.0314]},{"d":"G","x1":-0.1234,"x2":-3.9414,"x3":1.0,"p":0.0194,"rate_last_year":0.019,"tests_last_year":683,"ddd_last_year":0.25,"series":[0.0296,0.0303,0.0131,0.0063,0.0292,0.0127,0.0055,0.0287]},{"d":"H","x1":0.2274,"x2":-3.542,"x3":1.0,"p":0.0225,"rate_last_year":0.0282,"tests_last_year":852,"ddd_last_year":0.36,"series":[0.0138,0.0267,0.0106,0.0206,0.0383,0.0225,0.0189,0.0335]},{"d":"I","x1":0.0162,"x2":-3.6187,"x3":1.0,"p":0.0218,"rate_last_year":0.0261,"tests_last_year":612,"ddd_last_year":0.29,"series":[0.0073,0.013,0.0357,0.0458,0.0352,0.0278,0.0292,0.0129]},{"d":"J","x1":-0.9364,"x2":-4.0202,"x3":1.0,"p":0.0185,"rate_last_year":0.0176,"tests_last_year":795,"ddd_last_year":0.11,"series":[0.0286,0.0244,0.0281,0.011,0.0107,0.0332,0.0053,0.0192]},{"d":"K","x1":-1.0367,"x2":-4.3277,"x3":1.0,"p":0.0166,"rate_last_year":0.013,"tests_last_year":924,"ddd_last_year":0.1,"series":[0.0193,0.0042,0.0046,0.0157,0.0083,0.0046,0.0245,0.0136]},{"d":"L","x1":-0.5218,"x2":-3.4343,"x3":1.0,"p":0.0229,"rate_last_year":0.0313,"tests_last_year":543,"ddd_last_year":0.17,"series":[0.0214,0.0081,0.0175,0.0144,0.0301,0.0432,0.015,0.0362]},{"d":"M","x1":-0.4125,"x2":-3.5887,"x3":1.0,"p":0.0218,"rate_last_year":0.0269,"tests_last_year":743,"ddd_last_year":0.19,"series":[0.0109,0.0145,0.0052,0.0149,0.0308,0.0301,0.0146,0.0339]},{"d":"N","x1":0.2882,"x2":-4.2323,"x3":1.0,"p":0.0177,"rate_last_year":0.0143,"tests_last_year":631,"ddd_last_year":0.38,"series":[0.0318,0.0072,0.0,0.0058,0.0067,0.0062,0.0195,0.0242]},{"d":"O","x1":-0.1894,"x2":-4.0394,"x3":1.0,"p":0.0187,"rate_last_year":0.0173,"tests_last_year":868,"ddd_last_year":0.24,"series":[0.0376,0.019,0.0238,0.0188,0.0046,0.014,0.0175,0.0338]},{"d":"P","x1":0.4765,"x2":-3.6403,"x3":1.0,"p":0.0218,"rate_last_year":0.0256,"tests_last_year":586,"ddd_last_year":0.46,"series":[0.0214,0.0061,0.0207,0.0137,0.0204,0.031,0.0327,0.0191]},{"d":"Q","x1":0.5306,"x2":-4.0224,"x3":1.0,"p":0.0191,"rate_last_year":0.0176,"tests_last_year":683,"ddd_last_year":0.49,"series":[0.0,0.0279,0.0231,0.0051,0.0163,0.0061,0.038,0.0067]},{"d":"R","x1":-0.266,"x2":-3.3776,"x3":1.0,"p":0.0235,"rate_last_year":0.033,"tests_last_year":938,"ddd_last_year":0.22,"series":[0.0507,0.0274,0.0545,0.0249,0.0456,0.0273,0.0323,0.0262]},{"d":"S","x1":0.498,"x2":-3.4475,"x3":1.0,"p":0.0234,"rate_last_year":0.0309,"tests_last_year":550,"ddd_last_year":0.47,"series":[0.0278,0.0146,0.0227,0.0074,0.0299,0.0336,0.0303,0.0296]},{"d":"T","x1":0.6528,"x2":-3.7518,"x3":1.0,"p":0.0211,"rate_last_year":0.0229,"tests_last_year":741,"ddd_last_year":0.55,"series":[0.0205,0.0163,0.0347,0.0263,0.0248,0.0272,0.0116,0.0275]}],"true_beta":0.2}]};
+
+// ----- Simulated FSE (Fascicolo Sanitario Elettronico): synthetic FHIR R4 bundles -----
+const FSE_TAG = { system: "https://persana.health/fhir/tag", code: "SIMULATED", display: "Synthetic record, not a real patient" };
+function fseBundle(id, p) {
+  const entry = [{ resource: { resourceType: "Patient", id: id, meta: { tag: [FSE_TAG] }, gender: p.gender, birthDate: p.birth, address: [{ district: "District " + p.district, country: "IT" }] } }];
+  p.allergy.forEach((a, i) => entry.push({ resource: { resourceType: "AllergyIntolerance", id: id + "-al" + i, patient: { reference: "Patient/" + id },
+    verificationStatus: { coding: [{ system: "http://terminology.hl7.org/CodeSystem/allergyintolerance-verification", code: "confirmed" }] },
+    code: { coding: [{ system: "http://snomed.info/sct", code: a[0], display: a[1] }] } } }));
+  p.meds.forEach((m, i) => entry.push({ resource: { resourceType: "MedicationRequest", id: id + "-rx" + i, status: "completed", intent: "order",
+    subject: { reference: "Patient/" + id }, authoredOn: m[0], medicationCodeableConcept: { coding: [{ system: "http://www.whocc.no/atc", code: m[1], display: m[2] }] } } }));
+  p.cond.forEach((c, i) => entry.push({ resource: { resourceType: "Condition", id: id + "-cd" + i, subject: { reference: "Patient/" + id },
+    code: { coding: [{ system: "http://hl7.org/fhir/sid/icd-10", code: c[0], display: c[1] }] } } }));
+  return { resourceType: "Bundle", id: "fse-" + id, type: "collection", meta: { tag: [FSE_TAG] }, entry: entry };
+}
+const FSE_SIM = [
+  ["sim-01", { gender: "female", birth: "1992-03-14", district: "C", allergy: [["716186003", "No known allergy"]], meds: [["2026-10-02", "J01CR02", "Amoxicillin and beta-lactamase inhibitor"]], cond: [] }],
+  ["sim-02", { gender: "male", birth: "2017-06-02", district: "F", allergy: [["91936005", "Allergy to penicillin"]], meds: [["2026-03-10", "J01FA09", "Clarithromycin"]], cond: [["J45.9", "Asthma"]] }],
+  ["sim-03", { gender: "female", birth: "1958-11-20", district: "A", allergy: [], meds: [["2026-11-28", "J01MA02", "Ciprofloxacin"]], cond: [["E11.9", "Type 2 diabetes"]] }],
+  ["sim-04", { gender: "male", birth: "2001-01-09", district: "H", allergy: [["716186003", "No known allergy"]], meds: [["2026-01-15", "J01CA04", "Amoxicillin"], ["2025-11-03", "J01CA04", "Amoxicillin"]], cond: [["J03.91", "Recurrent acute tonsillitis"]] }],
+  ["sim-05", { gender: "female", birth: "2024-08-15", district: "B", allergy: [["716186003", "No known allergy"]], meds: [], cond: [] }]
+].map(([id, p]) => ({ id: id, bundle: fseBundle(id, p) }));
+
+function fseAgeYears(birth, now) {
+  const b = new Date(birth + "T00:00:00");
+  let a = now.getFullYear() - b.getFullYear();
+  const m = now.getMonth() - b.getMonth();
+  if (m < 0 || (m === 0 && now.getDate() < b.getDate())) a--;
+  return a;
+}
+const codesOf = cc => ((cc || {}).coding || []);
+// Read a FHIR bundle the way a real FSE connection would: age, penicillin allergy, antibiotics in the last 12 months, conditions.
+function fseRead(bundle, now) {
+  now = now || new Date();
+  const res = (bundle.entry || []).map(e => e && e.resource).filter(Boolean);
+  const pt = res.find(r => r.resourceType === "Patient") || {};
+  const age = pt.birthDate ? fseAgeYears(pt.birthDate, now) : null;
+  const al = res.filter(r => r.resourceType === "AllergyIntolerance" && codesOf(r.verificationStatus).some(c => c.code === "confirmed"));
+  const pen = al.some(r => codesOf(r.code).some(c => c.code === "91936005" || /penicillin/i.test(c.display || "")));
+  const nka = al.some(r => codesOf(r.code).some(c => c.code === "716186003"));
+  const meds = res.filter(r => r.resourceType === "MedicationRequest").map(r => {
+    const c = codesOf(r.medicationCodeableConcept)[0] || {};
+    return { date: r.authoredOn, atc: c.code || "", name: c.display || "", days_ago: Math.floor((now - new Date(r.authoredOn + "T00:00:00")) / 864e5) };
+  }).filter(m => m.days_ago >= 0 && m.days_ago <= 365 && /^J01/.test(m.atc)).sort((a, b) => a.days_ago - b.days_ago);
+  const cond = res.filter(r => r.resourceType === "Condition").map(r => (codesOf(r.code)[0] || {}).display || "").filter(Boolean);
+  const district = String(((pt.address || [])[0] || {}).district || "").replace(/^District\s+/, "");
+  return { ref: pt.id || bundle.id, sex: pt.gender || "", age_years: age, age_group: age === null ? null : ageGroupOf(age),
+    allergy: pen ? "yes" : nka ? "none" : "unknown", meds: meds, conditions: cond, district: district };
+}
+function fseLabel(d) {
+  const adult = d.age_years >= 18;
+  const who = d.sex === "female" ? (adult ? "Woman" : "Girl") : (adult ? "Man" : "Boy");
+  const al = d.allergy === "yes" ? "penicillin allergy" : d.allergy === "none" ? "no known allergies" : "allergies not recorded";
+  return trText(who) + ", " + d.age_years + " · " + trText(al);
+}
+S.fse = { sel: FSE_SIM[0].id, data: null, ref: null };
+S.district = "A";
+
+function setFseSel(v) { S.fse.sel = v; }
+function importFse() {
+  const rec = FSE_SIM.find(x => x.id === S.fse.sel);
+  if (!rec) return;
+  const d = fseRead(rec.bundle);
+  S.fse.data = d; S.fse.ref = rec.id;
+  if (d.age_group) S.form.age = d.age_group;
+  S.form.allergy = d.allergy;
+  if (LOCAL_AMR.districts.some(x => x.id === d.district)) S.district = d.district;
+  S.msg = null;
+  render();
+}
+function fseMetaOf() {
+  const out = { district: S.district };
+  const d = S.fse.data;
+  if (d) out.fse = { source: "simulated_fhir", record: S.fse.ref, imported: ["age", "allergy"], antibiotics_90d: d.meds.filter(m => m.days_ago <= 90).length };
+  return out;
+}
+function setDistrict(v) { if (LOCAL_AMR.districts.some(x => x.id === v)) { S.district = v; render(); } }
+
+function fsePanel() {
+  const d = S.fse.data;
+  const opts = FSE_SIM.map(x => `<option value="${x.id}" ${S.fse.sel === x.id ? "selected" : ""}>${esc(fseLabel(fseRead(x.bundle)))}</option>`).join("");
+  const rec = FSE_SIM.find(x => x.id === (S.fse.ref || S.fse.sel));
+  let out = "";
+  if (d) {
+    const recent = d.meds.filter(m => m.days_ago <= 90);
+    out = `<div class="fse-out">
+      <div class="sig"><span>Age</span><b data-noi18n>${d.age_years} · ${esc(trText(AGE[d.age_group] || ""))}</b></div>
+      <div class="sig"><span>Penicillin allergy</span><b>${esc(ALLERGY_LABEL[d.allergy])}</b></div>
+      <div class="sig"><span>District</span><b data-noi18n>${esc(d.district || "–")}</b></div>
+      <div class="sig"><span>Conditions</span><b data-noi18n>${d.conditions.length ? esc(d.conditions.join(", ")) : "–"}</b></div>
+      <div class="sig"><span>Antibiotics in the last 12 months</span><b data-noi18n>${d.meds.length ? d.meds.map(m => esc(m.name) + " · " + esc(trf("{n} days ago", { n: m.days_ago }))).join("<br>") : "–"}</b></div>
+      ${recent.length ? `<div class="callout warn" style="margin-top:8px">Antibiotic in the last 3 months. Shown for context only: it does not change the rules.</div>` : ""}
+      ${d.allergy === "unknown" ? `<div class="callout warn" style="margin-top:8px">No allergy information in the record. Penicillins stay locked until the GP confirms (S1).</div>` : ""}
+      <p class="tag" style="margin-top:8px">Copied into the form: age group, allergy status and district. Check them before calculating.</p>
+    </div>`;
+  }
+  return `<div class="fse">
+    <div class="cap-head"><b>Electronic health record (FSE)</b><span class="pill amber">Simulated</span></div>
+    <p class="hint">Synthetic records in FHIR R4 format, read by the code a real FSE connection would use. No real patients, no connection to a real FSE.</p>
+    <div class="btn-row"><select aria-label="Simulated FSE record" data-noi18n onchange="setFseSel(this.value)">${opts}</select>
+      <button class="btn secondary" onclick="importFse()">Import from FSE</button></div>
+    ${out}
+    ${rec ? `<details class="fse-json"><summary>Show the FHIR record</summary><pre>${esc(JSON.stringify(rec.bundle, null, 2))}</pre></details>` : ""}
+  </div>`;
+}
+
+function districtField() {
+  return `<div class="field"><label class="label" for="district">Practice district <span class="pill amber">Simulated</span></label>
+    <select id="district" style="max-width:220px" data-noi18n onchange="setDistrict(this.value)">${LOCAL_AMR.districts.map(x => `<option value="${x.id}" ${S.district === x.id ? "selected" : ""}>${esc(trText("District") + " " + x.id)}</option>`).join("")}</select></div>`;
+}
+
+// ----- Local resistance model (logistic regression, simulated data) -----
+const sigm = x => 1 / (1 + Math.exp(-x));
+const localCombo = id => LOCAL_AMR.combos.find(c => c.id === id);
+const localNext = (cb, d) => cb.next.find(x => x.d === d) || cb.next[0];
+function localP(cb, d, changePct) {
+  const x = localNext(cb, d), k = cb.coef;
+  const x1 = x.x1 + Math.log(1 + (changePct || 0) / 100);
+  return sigm(k.b0 + k.b1 * x1 + k.b2 * x.x2 + k.b3 * x.x3);
+}
+const pctOne = p => (p * 100).toLocaleString(LOCALE(), { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + "%";
+const numTwo = v => Number(v).toLocaleString(LOCALE(), { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const SITE_LABEL = { respiratory: "Respiratory", urinary: "Urinary" };
+
+function localLine(o) {
+  if (o.cls === "macrolide") {
+    const p = localP(localCombo("gas_mac"), S.district);
+    return `<div class="ctx"><span data-noi18n>${esc(trf("Local estimate for District {d}, {q}: about {p} of group A strep resistant to macrolides.", { d: S.district, q: LOCAL_AMR.next_quarter, p: pctOne(p) }))}</span>
+      <span class="pill amber">Simulated model</span> <button class="linkbtn" onclick="go('local')">Details</button></div>`;
+  }
+  if (o.cls === "penicillin") return `<div class="ctx">No penicillin resistance has been described in group A strep.</div>`;
+  return "";
+}
+
+function miniSpark(series) {
+  const v = series.filter(x => x !== null);
+  if (v.length < 2) return "";
+  const lo = Math.min(...v), hi = Math.max(...v), W = 90, H = 24;
+  const pts = series.map((x, i) => x === null ? null : [i * W / (series.length - 1), H - 2 - (hi > lo ? (x - lo) / (hi - lo) : 0.5) * (H - 4)]).filter(Boolean);
+  return `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="Last 8 quarters"><polyline fill="none" stroke="#3f46d8" stroke-width="1.6" points="${pts.map(p => p[0].toFixed(1) + "," + p[1].toFixed(1)).join(" ")}"/></svg>`;
+}
+
+S.local = { sel: "gas_mac", chg: 0 };
+function setLocal(k, v) { S.local[k] = k === "chg" ? parseInt(v, 10) || 0 : v; render(); }
+
+function localTotals() {
+  const n = LOCAL_AMR.combos.reduce((s, c) => s + c.metrics.test_isolates, 0);
+  const w = k => LOCAL_AMR.combos.reduce((s, c) => s + c.metrics[k] * c.metrics.test_isolates, 0) / n;
+  return { n: n, model: w("mae_pp_model"), last: w("mae_pp_last_year"), net: w("mae_pp_network_mean") };
+}
+
+function viewLocal() {
+  const d = S.district, cb = localCombo(S.local.sel) || LOCAL_AMR.combos[0], chg = S.local.chg;
+  const rows = LOCAL_AMR.combos.map(c => {
+    const x = localNext(c, d);
+    return `<tr${c.id === cb.id ? ` class="sel"` : ""}><td><i data-noi18n>${esc(c.pathogen)}</i></td><td>${esc(c.antibiotic)}</td><td>${esc(SITE_LABEL[c.site])}</td>
+      <td class="num"><b data-noi18n>${pctOne(localP(c, d))}</b></td><td class="num" data-noi18n>${pctOne(x.rate_last_year)} (${x.tests_last_year})</td>
+      <td class="num" data-noi18n>${numTwo(Math.exp(x.x1))}×</td><td>${miniSpark(x.series)}</td>
+      <td><button class="linkbtn" onclick="setLocal('sel','${c.id}')">What if</button></td></tr>`;
+  }).join("");
+  const p0 = localP(cb, d), p1 = localP(cb, d, chg), T = localTotals();
+  const mrows = LOCAL_AMR.combos.map(c => `<tr><td><i data-noi18n>${esc(c.pathogen)}</i> · <span>${esc(c.antibiotic)}</span></td><td class="num" data-noi18n>${numTwo(c.metrics.mae_pp_model)}</td><td class="num" data-noi18n>${numTwo(c.metrics.mae_pp_last_year)}</td><td class="num" data-noi18n>${numTwo(c.metrics.mae_pp_network_mean)}</td><td class="num" data-noi18n>${numTwo(c.or_doubling_model)}</td><td class="num" data-noi18n>${numTwo(Math.exp(c.true_beta * Math.LN2))}</td></tr>`).join("");
+  return `<div class="topbar"><div><h1>Local resistance</h1><div class="sub">Probability of resistance by district, learned from GP prescribing and past resistance</div></div>
+      <span class="pill amber">Simulated data</span></div>
+    <div class="callout warn" style="margin-bottom:16px">Simulated territorial data: ${LOCAL_AMR.districts.length} districts, 2019–2025. This page shows how the model works. Its numbers say nothing about real districts or real resistance.</div>
+    <div class="card" style="margin-bottom:16px"><h2>Estimated resistance, next quarter (${esc(LOCAL_AMR.next_quarter)})</h2>
+        ${districtField()}
+        <div style="overflow-x:auto"><table class="loc"><thead><tr><th>Pathogen</th><th>Antibiotic</th><th>Site</th><th class="num">Estimate</th><th class="num">Last year (tests)</th><th class="num">Prescribing vs network</th><th>Last 8 quarters</th><th></th></tr></thead><tbody>${rows}</tbody></table></div>
+        <p class="hint" style="margin-top:8px">Prescribing vs network: the district's GP prescribing of the driver antibiotics over the last 4 quarters, divided by the network average.</p>
+      </div>
+    <div class="grid two">
+        <div class="card"><h2>What if prescribing changed?</h2>
+          <p class="hint"><i data-noi18n>${esc(cb.pathogen)}</i> · <span>${esc(cb.antibiotic)}</span> · <span data-noi18n>${esc(trText("District") + " " + d)}</span></p>
+          <label class="label" for="chg"><span>Change in prescribing:</span> <span>${esc(cb.driver)}</span> <b data-noi18n>${chg > 0 ? "+" : ""}${chg}%</b></label>
+          <input type="range" id="chg" min="-50" max="50" step="10" value="${chg}" onchange="setLocal('chg', this.value)" style="width:100%">
+          <div class="sig"><span>Estimate today</span><b data-noi18n>${pctOne(p0)}</b></div>
+          <div class="sig"><span>Estimate with the change</span><b data-noi18n>${pctOne(p1)}</b></div>
+          <p class="tag">An association learned from simulated data, not a causal effect.</p>
+        </div>
+        <div class="card"><h2>Model</h2>
+          <p class="hint" data-noi18n>${esc(LOCAL_AMR.version)}</p>
+          <p style="margin:0 0 8px;font-size:14px">One logistic regression per pathogen and antibiotic, on test-level results (resistant or not):</p>
+          <pre class="eqn" data-noi18n>logit P(R) = b0 + b1·log(prescribing vs network)
+           + b2·logit(district resistance, last 4 quarters)
+           + b3·winter quarter</pre>
+          <p style="margin:8px 0 0;font-size:14px">Trained on ${esc(LOCAL_AMR.train)}, tested on ${esc(LOCAL_AMR.test)}, which the model never saw.</p>
+        </div>
+    </div>
+    <div class="card" style="margin-top:16px"><h2>Test results on simulated 2025 data</h2>
+      <p class="hint">Mean absolute error of the district rate, in percentage points, weighted by number of tests. Lower is better.</p>
+      <div class="grid kpis" style="margin-bottom:12px">
+        <div class="card kpi"><div class="label">Model</div><div class="value" data-noi18n>${numTwo(T.model)}</div><div class="delta">percentage points</div></div>
+        <div class="card kpi"><div class="label">Last year's district rate</div><div class="value" data-noi18n>${numTwo(T.last)}</div><div class="delta">percentage points</div></div>
+        <div class="card kpi"><div class="label">Network average</div><div class="value" data-noi18n>${numTwo(T.net)}</div><div class="delta">percentage points</div></div>
+        <div class="card kpi"><div class="label">Tests in 2025</div><div class="value" data-noi18n>${T.n.toLocaleString(LOCALE())}</div><div class="delta">simulated</div></div>
+      </div>
+      <div style="overflow-x:auto"><table class="loc"><thead><tr><th>Pair</th><th class="num">Model</th><th class="num">Last year</th><th class="num">Network</th><th class="num">Odds ratio per doubling of prescribing</th><th class="num">Simulated true effect</th></tr></thead><tbody>${mrows}</tbody></table></div>
+      <p class="tag" style="margin-top:8px">The model is slightly more accurate than last year's rate and clearly better than the network average. Its prescribing effect is smaller than the simulated truth because past resistance already carries part of it.</p>
+    </div>`;
+}
+
+// ----- Patient Agent: dose schedule, reminders, check-ins and outcomes -----
+const PA = {
+  it: {
+    title: "PerSana · Il suo follow-up",
+    hello_abx: "Buongiorno. Il medico le ha prescritto {drug}: {dose}, {freq} per {days} giorni. Le ricorderò ogni dose.", once: "una volta al giorno", times: "{n} volte al giorno",
+    hello_none: "Buongiorno. Il medico non le ha prescritto un antibiotico. Ogni sera, per {days} giorni, le chiederò come sta.",
+    day: "Giorno {d} di {n}", doses: "Dosi di oggi", took: "L'ho presa", taken: "Presa", later: "Più tardi", missed: "Non confermata",
+    reminders: "Aggiungi i promemoria al calendario",
+    ci: "Come sta oggi?", feel: { better: "Meglio", same: "Come ieri", worse: "Peggio" },
+    side_q: "Effetti indesiderati?", side: { none: "Nessuno", stomach: "Stomaco o diarrea", rash: "Eruzione cutanea", other: "Altro" },
+    missing: "Risponda a tutte le domande.", em_q: "Ha uno di questi sintomi adesso?", red_q: "Ha uno di questi?", yes: "Sì", no: "No", send: "Invia",
+    reply_abx: "Grazie. Continui a prenderlo come prescritto. Ci sentiamo domani.",
+    reply_none: "Grazie. Di solito il mal di gola migliora da solo in circa una settimana. Ci sentiamo domani.",
+    reply_doc: "Contatti il suo medico oggi.", reply_rash: "Un'eruzione cutanea può essere una reazione al farmaco: senta il medico prima della prossima dose.",
+    reply_urgent: "Chiami subito il 112 (o il 118).",
+    out_q: "Com'è andata?", out: { recovered: "Sono guarito/a", improving: "Meglio, non del tutto", not_better: "Non migliorato", revisit: "Ho rivisto un medico" },
+    out_thanks: "Grazie. La sua risposta aiuta il medico e migliora PerSana.",
+    ics_dose: "Prendere {drug} (dose {k} di {n})", ics_ci: "PerSana: come sta oggi?",
+    foot: "Patient Agent PerSana (prototipo). Messaggi in attesa di revisione clinica."
+  },
+  en: {
+    title: "PerSana · Your follow-up",
+    hello_abx: "Hello. Your doctor prescribed {drug}: {dose}, {freq} for {days} days. I'll remind you of each dose.", once: "once a day", times: "{n} times a day",
+    hello_none: "Hello. Your doctor didn't prescribe an antibiotic. Each evening, for {days} days, I'll ask how you are.",
+    day: "Day {d} of {n}", doses: "Today's doses", took: "I took it", taken: "Taken", later: "Later", missed: "Not confirmed",
+    reminders: "Add the reminders to my calendar",
+    ci: "How are you today?", feel: { better: "Better", same: "Same as yesterday", worse: "Worse" },
+    side_q: "Any side effects?", side: { none: "None", stomach: "Stomach upset or diarrhoea", rash: "Rash", other: "Other" },
+    missing: "Please answer every question.", em_q: "Do you have any of these right now?", red_q: "Do you have any of these?", yes: "Yes", no: "No", send: "Send",
+    reply_abx: "Thank you. Keep taking it as prescribed. I'll check in again tomorrow.",
+    reply_none: "Thank you. A sore throat usually gets better on its own in about a week. I'll check in again tomorrow.",
+    reply_doc: "Please contact your doctor today.", reply_rash: "A rash can be a reaction to the medicine: speak to your doctor before the next dose.",
+    reply_urgent: "Call 112 straight away.",
+    out_q: "How did it go?", out: { recovered: "I've recovered", improving: "Better, not fully", not_better: "Not better", revisit: "I saw a doctor again" },
+    out_thanks: "Thank you. Your answer helps your doctor and improves PerSana.",
+    ics_dose: "Take {drug} (dose {k} of {n})", ics_ci: "PerSana: how are you today?",
+    foot: "PerSana Patient Agent (prototype). Messages awaiting clinical review."
+  },
+  fr: {
+    title: "PerSana · Votre suivi",
+    hello_abx: "Bonjour. Votre médecin vous a prescrit {drug} : {dose}, {freq} pendant {days} jours. Je vous rappellerai chaque prise.", once: "une fois par jour", times: "{n} fois par jour",
+    hello_none: "Bonjour. Votre médecin ne vous a pas prescrit d'antibiotique. Chaque soir, pendant {days} jours, je vous demanderai comment vous allez.",
+    day: "Jour {d} sur {n}", doses: "Prises du jour", took: "Je l'ai prise", taken: "Prise", later: "Plus tard", missed: "Non confirmée",
+    reminders: "Ajouter les rappels à mon agenda",
+    ci: "Comment allez-vous aujourd'hui ?", feel: { better: "Mieux", same: "Comme hier", worse: "Moins bien" },
+    side_q: "Des effets indésirables ?", side: { none: "Aucun", stomach: "Estomac ou diarrhée", rash: "Éruption cutanée", other: "Autre" },
+    missing: "Répondez à toutes les questions.", em_q: "Avez-vous l'un de ces signes en ce moment ?", red_q: "Avez-vous l'un de ces signes ?", yes: "Oui", no: "Non", send: "Envoyer",
+    reply_abx: "Merci. Continuez à le prendre comme prescrit. Je reviens vers vous demain.",
+    reply_none: "Merci. Un mal de gorge guérit généralement tout seul en une semaine environ. Je reviens vers vous demain.",
+    reply_doc: "Contactez votre médecin aujourd'hui.", reply_rash: "Une éruption cutanée peut être une réaction au médicament : parlez-en à votre médecin avant la prochaine prise.",
+    reply_urgent: "Appelez immédiatement le 112.",
+    out_q: "Comment cela s'est-il passé ?", out: { recovered: "Je suis guéri(e)", improving: "Mieux, pas complètement", not_better: "Pas d'amélioration", revisit: "J'ai revu un médecin" },
+    out_thanks: "Merci. Votre réponse aide votre médecin et améliore PerSana.",
+    ics_dose: "Prendre {drug} (prise {k} sur {n})", ics_ci: "PerSana : comment allez-vous aujourd'hui ?",
+    foot: "Patient Agent PerSana (prototype). Messages en attente de relecture clinique."
+  }
+};
+const DRUG_NAME = { it: { "Penicillin V": "Penicillina V", "Amoxicillin": "Amoxicillina", "Azithromycin": "Azitromicina" },
+  fr: { "Penicillin V": "Pénicilline V", "Amoxicillin": "Amoxicilline", "Azithromycin": "Azithromycine" } };
+const drugIn = (name, lang) => ((DRUG_NAME[lang] || {})[name] || name);
+const fill = (t, v) => String(t).replace(/\{(\w+)\}/g, (_, k) => (v && v[k] != null ? v[k] : ""));
+
+function perDayOf(s) {
+  s = String(s || "").toLowerCase();
+  let m = s.match(/(?:ogni|every|toutes?\s+les|\bq)\s*(\d{1,2})\s*(?:h\b|ore|ora|hours?|heures?)/);
+  if (m) { const h = +m[1]; if (h > 0 && 24 % h === 0 && 24 / h <= 6) return 24 / h; }
+  m = s.match(/\b([1-6])\s*(?:x\b|x\/|volt[ae]|times?\b|fois)/);
+  if (m) return +m[1];
+  if (/\bbid\b|due volte|twice|deux fois/.test(s)) return 2;
+  if (/\btid\b|tre volte|three times|trois fois/.test(s)) return 3;
+  if (/\bqd\b|\bonce\b|una volta|\b1 al giorno|une fois/.test(s)) return 1;
+  return null;
+}
+function daysOf(s) { const m = String(s || "").match(/\b(\d{1,2})\s*(?:d\b|gg|giorn\w*|days?|jours?)/i) || String(s || "").match(/^\s*(\d{1,2})\s*$/); return m ? +m[1] : null; }
+const localDate = d => d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+const hhmm = d => String(d.getHours()).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0");
+
+function planDoses(plan) {
+  if (!plan || plan.kind !== "abx") return [];
+  const parts = String(plan.first_time).split(":").map(Number);
+  const t0 = new Date(plan.start_date + "T00:00:00");
+  t0.setHours(parts[0] || 0, parts[1] || 0, 0, 0);
+  const step = 24 / plan.per_day * 3600e3;
+  return Array.from({ length: plan.doses_total }, (_, k) => ({ k: k, due: new Date(t0.getTime() + k * step) }));
+}
+
+S.fu = { sel: null, clock: {}, draft: {}, draftFor: null, ai: {}, busy: false, err: "", ci: {} };
+const fuNow = id => new Date(Date.now() + (S.fu.clock[id] || 0) * 864e5);
+
+function fuState(id, plan, evs, sim, now) {
+  now = now || fuNow(id);
+  const doses = planDoses(plan);
+  const taken = new Set(evs.filter(e => e.event_type === "DOSE_TAKEN").map(e => e.dose_index));
+  const due = doses.filter(x => x.due <= now);
+  const takenDue = due.filter(x => taken.has(x.k)).length;
+  const checkins = evs.filter(e => e.event_type === "CHECKIN_RECORDED");
+  const outE = evs.filter(e => e.event_type === "OUTCOME_RECORDED");
+  const start = new Date(plan.start_date + "T00:00:00");
+  const day = Math.max(1, Math.floor((now - start) / 864e5) + 1);
+  return { id: id, plan: plan, sim: !!sim, now: now, doses: doses, taken: taken, due: due.length, takenDue: takenDue,
+    adherence: due.length ? takenDue / due.length : null, day: Math.min(day, plan.days), over: day > plan.days,
+    checkins: checkins, lastCheckin: checkins[checkins.length - 1] || null,
+    flags: checkins.filter(c => c.red_flag && c.red_flag !== "none"), outcome: outE.length ? outE[outE.length - 1].outcome : null };
+}
+
+let FU_SIM = null;
+function fuSimCohort() {
+  if (FU_SIM) return FU_SIM;
+  const rnd = mulberry32(20261212), now = new Date(), out = [];
+  const drugs = [["Amoxicillin", 2, 10], ["Amoxicillin", 3, 6], ["Penicillin V", 2, 10], ["Azithromycin", 1, 5]];
+  for (let i = 0; i < 14; i++) {
+    const abx = i < 10, dr = drugs[i % drugs.length], back = 1 + Math.floor(rnd() * 9);
+    const sd = new Date(now.getTime() - back * 864e5);
+    const plan = abx ? { kind: "abx", drug: dr[0], dose: "–", per_day: dr[1], days: dr[2], first_time: "08:00", start_date: localDate(sd), doses_total: dr[1] * dr[2], lang: "it", consent: true, agent: "patient-agent-0.1" }
+      : { kind: "none", drug: null, dose: null, per_day: 0, days: 7, first_time: "19:00", start_date: localDate(sd), doses_total: 0, lang: "it", consent: true, agent: "patient-agent-0.1" };
+    const evs = [], keep = 0.55 + rnd() * 0.45, tIso = t => new Date(t).toISOString();
+    planDoses(plan).forEach(x => { if (x.due <= now && rnd() < keep) evs.push({ event_type: "DOSE_TAKEN", dose_index: x.k, event_time: tIso(x.due.getTime() + 6e5) }); });
+    const daysSoFar = Math.min(plan.days, back + 1);
+    for (let k = 0; k < daysSoFar; k++) {
+      if (rnd() < 0.75) {
+        const r = rnd(), flag = r < 0.05 ? "doctor" : "none";
+        evs.push({ event_type: "CHECKIN_RECORDED", day: k + 1, feeling: k < 2 ? (rnd() < 0.6 ? "same" : "better") : (rnd() < 0.8 ? "better" : "same"), side_effect: rnd() < 0.1 ? "stomach" : "none", red_flag: flag, event_time: tIso(sd.getTime() + (k * 24 + 19.5) * 3600e3) });
+      }
+    }
+    if (back + 1 > plan.days) evs.push({ event_type: "OUTCOME_RECORDED", outcome: rnd() < 0.85 ? "recovered" : "improving", event_time: tIso(now.getTime() - 3600e3) });
+    out.push(fuState("SIM-" + String(i + 1).padStart(2, "0"), plan, evs, true, now));
+  }
+  return (FU_SIM = out);
+}
+
+function fuPlans() {
+  const by = {};
+  S.log.forEach(e => { if (e && e.case_id) (by[e.case_id] = by[e.case_id] || []).push(e); });
+  const out = [];
+  Object.keys(by).forEach(id => {
+    const evs = by[id].slice().sort((a, b) => String(a.event_time).localeCompare(String(b.event_time)));
+    const st = evs.filter(e => e.event_type === "FOLLOWUP_STARTED" && e.plan).pop();
+    if (st) out.push(fuState(id, st.plan, evs, false));
+  });
+  out.sort((a, b) => String(b.plan.start_date).localeCompare(String(a.plan.start_date)));
+  return DEMO ? out.concat(fuSimCohort()) : out;
+}
+
+// Add an event to any case, keeping the events already in the shared log.
+function logEventFor(caseId, type, extra) {
+  const a = S.log.find(e => e.case_id === caseId && e.event_type === "ASSESSMENT_RECORDED");
+  const e = makeEvent(type, caseId, a ? a.input_snapshot_hash : null, extra);
+  let rec = S.mine[caseId];
+  if (!rec) {
+    const shared = (S.cases[caseId] || []).slice();
+    rec = S.mine[caseId] = { case_id: caseId, created_at: shared.length ? shared[0].event_time : e.event_time, rule_version: RULE_VERSION, events: shared };
+  }
+  rec.events.push(e);
+  rec.updated_at = e.event_time;
+  persistCase(rec);
+  rebuildLog();
+}
+
+function fuDraftInit() {
+  const key = S.case.id + (S.rx ? "|rx" : "");
+  if (S.fu.draftFor === key) return;
+  const next = new Date(Date.now() + 3600e3); next.setMinutes(0, 0, 0);
+  S.fu.draft = { perDay: S.rx ? (perDayOf(S.rx.frequency) || "") : "", days: S.rx ? (daysOf(S.rx.duration) || "") : 7, first: hhmm(next), lang: S.leaf.lang || LANG, consent: false };
+  S.fu.draftFor = key;
+}
+function setFuDraft(k, v) { S.fu.draft[k] = v; }
+
+function startFollowup() {
+  if (!S.case || !S.decision) return;
+  const abx = S.decision.action === "ACCEPTED";
+  if (abx && !S.rx) return;
+  const dr = S.fu.draft, per = abx ? parseInt(dr.perDay, 10) : 0, days = parseInt(dr.days, 10);
+  let err = null;
+  if (!dr.consent) err = "The patient must agree to reminders and check-ins first.";
+  else if (abx && !(per >= 1 && per <= 6)) err = "Enter doses per day between 1 and 6.";
+  else if (!(days >= 1 && days <= 30)) err = "Enter the number of days between 1 and 30.";
+  else if (abx && per * days !== S.rx.doses_total) err = trf("Doses per day × days must equal the {n} doses prescribed.", { n: S.rx.doses_total });
+  else if (abx && !/^([01]\d|2[0-3]):[0-5]\d$/.test(String(dr.first))) err = "Enter the time of the first dose as HH:MM.";
+  if (err) { S.msg = { tone: "bad", text: err }; render(); return; }
+  const plan = { kind: abx ? "abx" : "none", drug: abx ? S.rx.drug : null, dose: abx ? S.rx.dose : null, per_day: per, days: days,
+    first_time: abx ? dr.first : "19:00", start_date: localDate(new Date()), doses_total: abx ? per * days : 0,
+    lang: ["it", "en", "fr"].includes(dr.lang) ? dr.lang : "it", consent: true, agent: "patient-agent-0.1" };
+  S.msg = null;
+  logEvent("FOLLOWUP_STARTED", { plan: plan });
+  render();
+}
+
+function patientAgentCard() {
+  if (!S.case || !S.decision) return "";
+  const abx = S.decision.action === "ACCEPTED";
+  const st = fuPlans().find(x => x.id === S.case.id && !x.sim);
+  if (st) return `<div class="card"><h2>Patient Agent</h2>
+    <div class="callout ok">${st.plan.kind === "abx" ? `<span data-noi18n>${esc(trf("Follow-up started: {n} doses over {d} days, with reminders and daily check-ins.", { n: st.plan.doses_total, d: st.plan.days }))}</span>` : `<span data-noi18n>${esc(trf("Follow-up started: daily check-ins for {d} days.", { d: st.plan.days }))}</span>`}</div>
+    <div class="btn-row" style="margin-top:12px"><button class="btn" onclick="openFollowup('${st.id}')">Open patient view</button>
+      <button class="btn secondary" onclick="downloadIcs('${st.id}')">Download reminders (.ics)</button></div></div>`;
+  if (abx && !S.rx) return `<div class="card"><h2>Patient Agent</h2><p class="hint">Confirm the prescription first. The Patient Agent builds the dose schedule from it and never changes it.</p></div>`;
+  fuDraftInit();
+  const dr = S.fu.draft;
+  return `<div class="card"><h2>Patient Agent</h2>
+    <p class="hint">${abx ? "Reminds the patient of each dose, asks daily how they are and records the outcome. It uses the prescription exactly as entered." : "Asks the patient each evening how they are, shows the fixed warning signs, and records the outcome."}</p>
+    <div class="grid" style="grid-template-columns:1fr 1fr;gap:12px">
+      ${abx ? `<div class="field"><label class="label" for="fuPer">Doses per day</label><input type="number" id="fuPer" min="1" max="6" value="${esc(dr.perDay)}" oninput="setFuDraft('perDay', this.value)"></div>` : ""}
+      <div class="field"><label class="label" for="fuDays">Days</label><input type="number" id="fuDays" min="1" max="30" value="${esc(dr.days)}" oninput="setFuDraft('days', this.value)"></div>
+      ${abx ? `<div class="field"><label class="label" for="fuFirst">First dose</label><input type="time" id="fuFirst" value="${esc(dr.first)}" oninput="setFuDraft('first', this.value)"></div>` : ""}
+      <div class="field"><label class="label" for="fuLang">Patient's language</label><select id="fuLang" onchange="setFuDraft('lang', this.value)">${["it", "en", "fr"].map(l => `<option value="${l}" ${dr.lang === l ? "selected" : ""}>${esc(LEAF[l].name)}</option>`).join("")}</select></div>
+    </div>
+    <label class="cb-line"><input type="checkbox" ${dr.consent ? "checked" : ""} onchange="setFuDraft('consent', this.checked)"> <span>The patient agrees to reminders and check-ins.</span></label>
+    <div class="btn-row" style="margin-top:12px"><button class="btn" onclick="startFollowup()">Start Patient Agent</button></div>
+    ${S.rx || !abx ? msgHtml() : ""}
+  </div>`;
+}
+
+function openFollowup(id) { S.fu.sel = id; S.fu.ci = {}; S.fu.err = ""; go("followup"); }
+function fuSelect(id) { S.fu.sel = id; S.fu.ci = {}; S.fu.err = ""; render(); }
+function advanceClock(id) { S.fu.clock[id] = (S.fu.clock[id] || 0) + 1; S.fu.ci = {}; render(); }
+function takeDose(id, k) {
+  const st = fuPlans().find(x => x.id === id && !x.sim);
+  if (!st || st.taken.has(k)) return;
+  const d = st.doses.find(x => x.k === k);
+  if (!d || d.due.getTime() > st.now.getTime() + 2 * 3600e3) return;
+  logEventFor(id, "DOSE_TAKEN", { dose_index: k, due_time: d.due.toISOString(), demo_clock_days: S.fu.clock[id] || 0 });
+  render();
+}
+function setCi(k, v) { S.fu.ci[k] = v; render(); }
+function submitCheckin(id) {
+  const st = fuPlans().find(x => x.id === id && !x.sim);
+  if (!st) return;
+  const c = S.fu.ci;
+  if (!c.feeling || !c.em || !c.red || (st.plan.kind === "abx" && !c.side)) { S.fu.err = "missing"; render(); return; }
+  const flag = c.em === "yes" ? "urgent" : (c.red === "yes" || c.side === "rash") ? "doctor" : "none";
+  logEventFor(id, "CHECKIN_RECORDED", { day: st.day, feeling: c.feeling, side_effect: c.side || "none", red_flag: flag, demo_clock_days: S.fu.clock[id] || 0 });
+  S.fu.err = ""; S.fu.ci = { sent: flag, rash: c.side === "rash" };
+  render();
+}
+function setOutcome(id, v) {
+  const st = fuPlans().find(x => x.id === id && !x.sim);
+  if (!st || st.outcome) return;
+  logEventFor(id, "OUTCOME_RECORDED", { outcome: v });
+  render();
+}
+
+function icsEsc(s) { return String(s).replace(/\\/g, "\\\\").replace(/;/g, "\\;").replace(/,/g, "\\,").replace(/\n/g, "\\n"); }
+function icsFor(st) {
+  const L = PA[st.plan.lang] || PA.it, pl = st.plan, pad = n => String(n).padStart(2, "0");
+  const f = d => d.getFullYear() + pad(d.getMonth() + 1) + pad(d.getDate()) + "T" + pad(d.getHours()) + pad(d.getMinutes()) + "00";
+  const stamp = new Date().toISOString().replace(/[-:]/g, "").replace(/\.\d+Z$/, "Z");
+  const ev = [];
+  const add = (uid, d, summary) => ev.push(["BEGIN:VEVENT", "UID:" + uid + "@persana.health", "DTSTAMP:" + stamp, "DTSTART:" + f(d), "DURATION:PT15M",
+    "SUMMARY:" + icsEsc(summary), "BEGIN:VALARM", "ACTION:DISPLAY", "DESCRIPTION:" + icsEsc(summary), "TRIGGER:PT0M", "END:VALARM", "END:VEVENT"].join("\r\n"));
+  planDoses(pl).forEach(d => add(st.id + "-d" + d.k, d.due, fill(L.ics_dose, { drug: drugIn(pl.drug, pl.lang), k: d.k + 1, n: pl.doses_total })));
+  for (let i = 0; i < pl.days; i++) { const d = new Date(pl.start_date + "T19:30:00"); d.setDate(d.getDate() + i); add(st.id + "-c" + i, d, L.ics_ci); }
+  return ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//PerSana Health//Patient Agent 0.1//EN", "CALSCALE:GREGORIAN"].concat(ev, ["END:VCALENDAR"]).join("\r\n") + "\r\n";
+}
+// The artifact viewer saves files only through its downloads capability, which takes .zip but not .ics.
+(async () => { try { if (window.claude && typeof window.claude.use === "function") CAP.downloads = await window.claude.use("downloads"); } catch (e) { CAP.downloads = null; } })();
+function crc32(bytes) {
+  let crc = 0xFFFFFFFF;
+  for (let i = 0; i < bytes.length; i++) { let c = (crc ^ bytes[i]) & 0xFF; for (let k = 0; k < 8; k++) c = c & 1 ? (c >>> 1) ^ 0xEDB88320 : c >>> 1; crc = (crc >>> 8) ^ c; }
+  return (crc ^ 0xFFFFFFFF) >>> 0;
+}
+// One file, stored without compression.
+function zipOne(name, text) {
+  const enc = new TextEncoder(), nb = enc.encode(name), data = enc.encode(text), crc = crc32(data);
+  const lh = new Uint8Array(30 + nb.length), cd = new Uint8Array(46 + nb.length), end = new Uint8Array(22);
+  let v = new DataView(lh.buffer);
+  v.setUint32(0, 0x04034b50, true); v.setUint16(4, 20, true); v.setUint16(6, 0x0800, true); v.setUint16(12, 0x21, true);
+  v.setUint32(14, crc, true); v.setUint32(18, data.length, true); v.setUint32(22, data.length, true); v.setUint16(26, nb.length, true); lh.set(nb, 30);
+  v = new DataView(cd.buffer);
+  v.setUint32(0, 0x02014b50, true); v.setUint16(4, 20, true); v.setUint16(6, 20, true); v.setUint16(8, 0x0800, true); v.setUint16(14, 0x21, true);
+  v.setUint32(16, crc, true); v.setUint32(20, data.length, true); v.setUint32(24, data.length, true); v.setUint16(28, nb.length, true); cd.set(nb, 46);
+  v = new DataView(end.buffer);
+  v.setUint32(0, 0x06054b50, true); v.setUint16(8, 1, true); v.setUint16(10, 1, true); v.setUint32(12, cd.length, true); v.setUint32(16, lh.length + data.length, true);
+  const out = new Uint8Array(lh.length + data.length + cd.length + end.length);
+  out.set(lh, 0); out.set(data, lh.length); out.set(cd, lh.length + data.length); out.set(end, lh.length + data.length + cd.length);
+  return out;
+}
+async function downloadIcs(id) {
+  const st = fuPlans().find(x => x.id === id && !x.sim);
+  if (!st) return;
+  const base = "PerSana-reminders-" + id, ics = icsFor(st);
+  if (CAP.downloads) {
+    try { await CAP.downloads.save({ filename: base + ".zip", data: zipOne(base + ".ics", ics) }); }
+    catch (e) { if (!e || e.code !== "declined") { S.fu.err = "dl"; render(); } }
+    return;
+  }
+  try {
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([ics], { type: "text/calendar" }));
+    a.download = base + ".ics";
+    document.body.appendChild(a); a.click();
+    setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1500);
+  } catch (e) { S.fu.err = "dl"; render(); }
+}
+
+async function aiPatientMsg(id) {
+  const st = fuPlans().find(x => x.id === id && !x.sim);
+  if (!st || !CAP.sampleOk || S.fu.busy) return;
+  S.fu.busy = true; S.fu.err = ""; render();
+  const lang = { it: "Italian", en: "English", fr: "French" }[st.plan.lang] || "Italian";
+  const prompt = `You write short, warm messages for a patient follow-up app after a GP visit for a sore throat. The patient ${st.plan.kind === "abx" ? "was prescribed an antibiotic course" : "was not prescribed an antibiotic"}.
+Write in ${lang}. Return only JSON: {"greeting": "...", "encouragement": "..."}.
+greeting: one or two friendly sentences introducing the daily check-ins. encouragement: one sentence encouraging the patient to follow their doctor's advice.
+Rules: no medical advice, no medicine names, no doses, no times, no numbers or digits, no warning signs. Plain text only.`;
+  try {
+    const j = await askClaudeJSON(prompt);
+    const ok = v => typeof v === "string" && v.trim().length > 0 && v.length <= 300 && !/\d/.test(v);
+    if (!j || !ok(j.greeting) || !ok(j.encouragement)) throw { code: "bad_output" };
+    S.fu.ai[id] = { greeting: j.greeting.trim(), encouragement: j.encouragement.trim() };
+    logEventFor(id, "PATIENT_MESSAGE_ADAPTED", { by: "ai", language: st.plan.lang });
+  } catch (e) { S.fu.err = "ai"; }
+  S.fu.busy = false; render();
+}
+
+function patientPhone(st) {
+  const L = PA[st.plan.lang] || PA.it, pl = st.plan, LF = LEAF[pl.lang] || LEAF.it, ai = S.fu.ai[st.id];
+  const bubble = (t, cls) => `<div class="bub ${cls || ""}">${t}</div>`;
+  const parts = [];
+  parts.push(bubble(esc(pl.kind === "abx" ? fill(L.hello_abx, { drug: drugIn(pl.drug, pl.lang), dose: pl.dose, freq: pl.per_day === 1 ? L.once : fill(L.times, { n: pl.per_day }), days: pl.days }) : fill(L.hello_none, { days: pl.days }))));
+  if (ai) parts.push(bubble(esc(ai.greeting) + `<span class="bub-tag">AI</span>`) + bubble(esc(ai.encouragement) + `<span class="bub-tag">AI</span>`));
+  parts.push(`<div class="ph-day">${esc(fill(L.day, { d: st.day, n: pl.days }))}${st.over ? " ✓" : ""}</div>`);
+  if (pl.kind === "abx") {
+    const today = localDate(st.now);
+    const list = st.doses.filter(x => localDate(x.due) === today);
+    parts.push(`<div class="ph-doses"><b>${esc(L.doses)}</b>${list.length ? list.map(x => {
+      const done = st.taken.has(x.k), soon = x.due.getTime() <= st.now.getTime() + 2 * 3600e3;
+      return `<div class="ph-dose"><span>${hhmm(x.due)}</span>${done ? `<span class="ok">✓ ${esc(L.taken)}</span>` : soon ? `<button class="btn sm teal" onclick="takeDose('${st.id}',${x.k})">${esc(L.took)}</button>` : `<span class="muted">${esc(L.later)}</span>`}</div>`;
+    }).join("") : `<div class="muted">–</div>`}</div>`);
+  }
+  const c = S.fu.ci;
+  if (c.sent) {
+    let r = esc(c.sent === "none" ? (pl.kind === "abx" ? L.reply_abx : L.reply_none) : c.sent === "urgent" ? L.reply_urgent : L.reply_doc);
+    if (c.rash) r += "<br>" + esc(L.reply_rash);
+    if (c.sent === "urgent") r += `<ul>${LF.em.map(t => `<li>${esc(t)}</li>`).join("")}</ul>`;
+    parts.push(bubble(r, c.sent === "none" ? "" : "warn"));
+  } else if (!st.outcome) {
+    const pickRow = (k, opts) => `<div class="ph-chips">${opts.map(([v, t]) => `<button class="chip sm" aria-pressed="${c[k] === v}" onclick="setCi('${k}','${v}')">${esc(t)}</button>`).join("")}</div>`;
+    parts.push(`<div class="ph-form"><b>${esc(L.ci)}</b>${pickRow("feeling", Object.entries(L.feel))}
+      ${pl.kind === "abx" ? `<b>${esc(L.side_q)}</b>${pickRow("side", Object.entries(L.side))}` : ""}
+      <b>${esc(L.em_q)}</b><ul class="ph-list">${LF.em.map(t => `<li>${esc(t)}</li>`).join("")}</ul>${pickRow("em", [["yes", L.yes], ["no", L.no]])}
+      <b>${esc(L.red_q)}</b><ul class="ph-list">${LF.red.map(t => `<li>${esc(t)}</li>`).join("")}</ul>${pickRow("red", [["yes", L.yes], ["no", L.no]])}
+      ${S.fu.err === "missing" ? `<div class="ph-err">${esc(L.missing)}</div>` : ""}
+      <button class="btn sm" onclick="submitCheckin('${st.id}')">${esc(L.send)}</button></div>`);
+  }
+  if (st.outcome) parts.push(bubble(esc(L.out_thanks)));
+  else if (st.over || st.day >= Math.min(3, pl.days)) parts.push(`<div class="ph-form"><b>${esc(L.out_q)}</b><div class="ph-chips">${Object.entries(L.out).map(([v, t]) => `<button class="chip sm" onclick="setOutcome('${st.id}','${v}')">${esc(t)}</button>`).join("")}</div></div>`);
+  return `<div class="phone" data-noi18n lang="${esc(pl.lang)}"><div class="ph-top">${esc(L.title)}</div><div class="ph-body">${parts.join("")}</div>
+    ${pl.kind === "abx" ? `<button class="btn sm secondary ph-ics" onclick="downloadIcs('${st.id}')">${esc(L.reminders)}</button>` : ""}
+    <div class="ph-foot">${esc(L.foot)}</div></div>`;
+}
+
+const FEEL_LABEL = { better: "Better", same: "Same", worse: "Worse" };
+const OUTCOME_LABEL = { recovered: "Recovered", improving: "Better, not fully", not_better: "Not better", revisit: "Saw a doctor again" };
+
+function viewFollowup() {
+  const all = fuPlans();
+  const real = all.filter(x => !x.sim).length, sims = all.length - real;
+  const withDue = all.filter(x => x.plan.kind === "abx" && x.adherence !== null);
+  const mean = withDue.length ? withDue.reduce((s, x) => s + x.adherence, 0) / withDue.length : null;
+  const completed = all.filter(x => x.plan.kind === "abx" && x.taken.size >= x.plan.doses_total).length;
+  const flags = all.reduce((s, x) => s + x.flags.length, 0);
+  const outcomes = all.filter(x => x.outcome).length;
+  const pc = v => (v === null ? "–" : Math.round(v * 100) + "%");
+  const rows = all.map(x => {
+    const a = x.adherence;
+    return `<tr${S.fu.sel === x.id ? ` class="sel"` : ""}><td><span data-noi18n>${esc(x.id)}</span>${x.sim ? ` <span class="pill amber">Simulated</span>` : ""}</td>
+      <td>${x.plan.kind === "abx" ? `<span data-noi18n>${esc(x.plan.drug)} · ${x.plan.per_day}×${x.plan.days}</span>` : "No antibiotic"}</td>
+      <td class="num" data-noi18n>${x.day}/${x.plan.days}</td>
+      <td class="num" data-noi18n>${x.plan.kind === "abx" ? x.takenDue + "/" + x.due : "–"}</td>
+      <td>${x.plan.kind === "abx" && a !== null ? `<div class="adh"><div class="adh-b${a < 0.8 ? " low" : ""}" style="width:${Math.round(a * 100)}%"></div></div><span class="num" data-noi18n>${pc(a)}</span>` : "–"}</td>
+      <td>${x.lastCheckin ? esc(FEEL_LABEL[x.lastCheckin.feeling] || "–") : "–"}</td>
+      <td>${x.flags.length ? `<span class="pill red">${x.flags.length}</span>` : "–"}</td>
+      <td>${x.outcome ? esc(OUTCOME_LABEL[x.outcome] || x.outcome) : "–"}</td>
+      <td>${x.sim ? "" : `<button class="linkbtn" onclick="fuSelect('${x.id}')">Open</button>`}</td></tr>`;
+  }).join("");
+  const cur = all.find(x => x.id === S.fu.sel && !x.sim);
+  const side = cur ? `<div class="card"><h2>Patient view</h2>
+      <p class="hint">Demo: the patient's screen runs here, inside PerSana. In a pilot it would run on the patient's phone.</p>
+      ${patientPhone(cur)}
+      <div class="btn-row" style="margin-top:12px"><button class="btn ghost" onclick="advanceClock('${cur.id}')">Demo clock: next day</button>
+        ${CAP.sampleOk ? `<button class="btn secondary" ${S.fu.busy ? "disabled" : ""} onclick="aiPatientMsg('${cur.id}')">${S.fu.busy ? "Writing…" : "Personalise messages with AI"}</button>` : ""}</div>
+      ${S.fu.clock[cur.id] ? `<p class="tag" data-noi18n>${esc(trf("Demo clock moved forward {n} day(s).", { n: S.fu.clock[cur.id] }))}</p>` : ""}
+      ${S.fu.err === "ai" ? `<div class="callout warn" style="margin-top:8px">Couldn't adapt the messages. The standard wording is kept.</div>` : ""}
+      ${S.fu.err === "dl" ? `<div class="callout warn" style="margin-top:8px">The calendar file couldn't be saved here. Open “Show the calendar file” below to copy it.</div>` : ""}
+      ${cur.plan.kind === "abx" ? `<details class="fse-json"><summary>Show the calendar file</summary><pre>${esc(icsFor(cur))}</pre></details>` : ""}
+    </div>`
+    : `<div class="card"><h2>Patient view</h2><p class="hint">Start the Patient Agent after a decision in New consultation, then open the case here.</p>
+      <div class="btn-row"><button class="btn" onclick="go('consult')">New consultation</button></div></div>`;
+  return `<div class="topbar"><div><h1>Patient follow-up</h1><div class="sub">Patient Agent: reminders, daily check-ins and outcomes, updated as patients answer</div></div></div>
+    ${sims ? `<div class="callout warn" style="margin-bottom:16px"><span data-noi18n>${esc(trf("Includes {n} simulated patients because demo data is on. Turn it off in the sidebar to see only follow-ups recorded here.", { n: sims }))}</span></div>` : ""}
+    <div class="grid kpis" style="margin-bottom:16px">
+      <div class="card kpi"><div class="label">Patients followed</div><div class="value">${all.length}</div><div class="delta" data-noi18n>${esc(trf("{r} recorded here · {s} simulated", { r: real, s: sims }))}</div></div>
+      <div class="card kpi"><div class="label">Adherence</div><div class="value" data-noi18n>${pc(mean)}</div><div class="delta">doses confirmed ÷ doses due</div></div>
+      <div class="card kpi"><div class="label">Courses completed</div><div class="value">${completed}</div><div class="delta">all doses confirmed</div></div>
+      <div class="card kpi"><div class="label">Warning signs reported</div><div class="value">${flags}</div><div class="delta" data-noi18n>${esc(trf("Outcomes reported: {n}", { n: outcomes }))}</div></div>
+    </div>
+    <div class="grid two" style="grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)">
+      <div class="card"><h2>Follow-ups</h2>
+        ${all.length ? `<div style="overflow-x:auto"><table class="loc"><thead><tr><th>Case</th><th>Plan</th><th class="num">Day</th><th class="num">Doses</th><th>Adherence</th><th>Last check-in</th><th>Warnings</th><th>Outcome</th><th></th></tr></thead><tbody>${rows}</tbody></table></div>`
+          : `<p class="hint">No follow-ups yet.</p>`}
+        <p class="tag" style="margin-top:8px">Adherence counts doses the patient confirmed among doses already due. Outcomes are stored as structured events for later model updates, reviewed by people: nothing retrains automatically.</p>
+      </div>
+      <div>${side}</div>
+    </div>`;
+}
+
+Object.assign(I18N, /*I18N-V07*/{
+"AI is used only to read notes and to adapt the wording of the leaflet and of patient messages, always checked by people. In a CE-marked device, these features would likely count as high-risk AI.": ["L'IA serve solo a leggere le note e ad adattare il testo del foglio e dei messaggi al paziente, sempre con un controllo umano. In un dispositivo con marcatura CE, queste funzioni conterebbero probabilmente come IA ad alto rischio.", "L'IA sert uniquement à lire les notes et à adapter le texte de la fiche et des messages au patient, toujours avec un contrôle humain. Dans un dispositif marqué CE, ces fonctions relèveraient probablement de l'IA à haut risque."],
+"Adherence": ["Aderenza", "Observance"],
+"Adherence counts doses the patient confirmed among doses already due. Outcomes are stored as structured events for later model updates, reviewed by people: nothing retrains automatically.": ["L'aderenza conta le dosi confermate dal paziente tra quelle già previste. Gli esiti sono salvati come eventi strutturati per futuri aggiornamenti del modello, con revisione umana: nulla si riaddestra automaticamente.", "L'observance compte les prises confirmées par le patient parmi celles déjà prévues. Les résultats sont enregistrés comme événements structurés pour de futures mises à jour du modèle, avec relecture humaine : rien ne se réentraîne automatiquement."],
+"Amoxicillin-clavulanate": ["Amoxicillina-clavulanato", "Amoxicilline-acide clavulanique"],
+"Amoxicillin / penicillins + Amoxicillin-clavulanate + Cephalosporins": ["Amoxicillina / penicilline + amoxicillina-clavulanato + cefalosporine", "Amoxicilline / pénicillines + amoxicilline-acide clavulanique + céphalosporines"],
+"Co-trimoxazole": ["Cotrimossazolo", "Cotrimoxazole"],
+"Penicillin (non-susceptible)": ["Penicillina (non sensibile)", "Pénicilline (non sensible)"],
+"An association learned from simulated data, not a causal effect.": ["Un'associazione appresa da dati simulati, non un effetto causale.", "Une association apprise sur des données simulées, pas un effet causal."],
+"Antibiotic in the last {0} months. Shown for context only: it does not change the rules.": ["Antibiotico negli ultimi {0} mesi. Mostrato solo come contesto: non cambia le regole.", "Antibiotique au cours des {0} derniers mois. Affiché pour information : cela ne change pas les règles."],
+"Antibiotics in the last {0} months": ["Antibiotici negli ultimi {0} mesi", "Antibiotiques des {0} derniers mois"],
+"Asks the patient each evening how they are, shows the fixed warning signs, and records the outcome.": ["Ogni sera chiede al paziente come sta, mostra i segni d'allarme fissi e registra l'esito.", "Chaque soir, demande au patient comment il va, affiche les signes d'alerte fixes et enregistre le résultat."],
+"Better": ["Meglio", "Mieux"],
+"Same": ["Uguale", "Pareil"],
+"Worse": ["Peggio", "Moins bien"],
+"Recovered": ["Guarito", "Guéri"],
+"Better, not fully": ["Meglio, non del tutto", "Mieux, pas complètement"],
+"Not better": ["Non migliorato", "Pas d'amélioration"],
+"Saw a doctor again": ["Ha rivisto un medico", "A revu un médecin"],
+"Change in prescribing:": ["Variazione delle prescrizioni:", "Variation des prescriptions :"],
+"Conditions": ["Patologie", "Pathologies"],
+"Confirm the prescription first. The Patient Agent builds the dose schedule from it and never changes it.": ["Prima conferma la prescrizione. Il Patient Agent ne ricava il calendario delle dosi e non la modifica mai.", "Confirmez d'abord la prescription. Le Patient Agent en tire le calendrier des prises et ne la modifie jamais."],
+"Copied into the form: age group, allergy status and district. Check them before calculating.": ["Copiati nel modulo: fascia d'età, stato allergico e distretto. Controllali prima di calcolare.", "Copiés dans le formulaire : tranche d'âge, statut allergique et district. Vérifiez-les avant de calculer."],
+"Courses completed": ["Cicli completati", "Traitements terminés"],
+"Day": ["Giorno", "Jour"],
+"Days": ["Giorni", "Jours"],
+"Demo clock: next day": ["Orologio demo: giorno dopo", "Horloge démo : jour suivant"],
+"Demo: the patient's screen runs here, inside PerSana. In a pilot it would run on the patient's phone.": ["Demo: la schermata del paziente gira qui, dentro PerSana. In un pilota girerebbe sul telefono del paziente.", "Démo : l'écran du patient s'affiche ici, dans PerSana. Dans un pilote, il fonctionnerait sur le téléphone du patient."],
+"Details": ["Dettagli", "Détails"],
+"Dose reminders as a calendar file, daily check-ins with fixed warning signs, and outcomes logged for the GP.": ["Promemoria delle dosi come file di calendario, check-in giornalieri con segni d'allarme fissi ed esiti registrati per il medico.", "Rappels des prises sous forme de fichier d'agenda, suivis quotidiens avec signes d'alerte fixes et résultats enregistrés pour le médecin."],
+"Doses": ["Dosi", "Prises"],
+"Doses per day": ["Dosi al giorno", "Prises par jour"],
+"Doses per day × days must equal the {n} doses prescribed.": ["Dosi al giorno × giorni deve essere uguale alle {n} dosi prescritte.", "Prises par jour × jours doit être égal aux {n} prises prescrites."],
+"Doses per day × days must equal the {0} doses prescribed.": ["Dosi al giorno × giorni deve essere uguale alle {0} dosi prescritte.", "Prises par jour × jours doit être égal aux {0} prises prescrites."],
+"Download reminders (.ics)": ["Scarica i promemoria (.ics)", "Télécharger les rappels (.ics)"],
+"Electronic health record (FSE)": ["Fascicolo Sanitario Elettronico (FSE)", "Dossier de santé électronique (FSE)"],
+"Estimate": ["Stima", "Estimation"],
+"Estimate today": ["Stima attuale", "Estimation actuelle"],
+"Estimate with the change": ["Stima con la variazione", "Estimation avec la variation"],
+"Estimated resistance, next quarter ({0})": ["Resistenza stimata, prossimo trimestre ({0})", "Résistance estimée, trimestre suivant ({0})"],
+"FSE records: synthetic FHIR bundles. No connection to a real FSE.": ["Record FSE: bundle FHIR sintetici. Nessun collegamento a un FSE reale.", "Dossiers FSE : bundles FHIR synthétiques. Aucune connexion à un vrai FSE."],
+"First dose": ["Prima dose", "Première prise"],
+"Follow-ups": ["Follow-up", "Suivis"],
+"If the patient agrees, the Patient Agent sends dose reminders and daily check-ins. It never changes the prescription, and its warning signs are the same fixed text.": ["Se il paziente acconsente, il Patient Agent invia promemoria delle dosi e check-in giornalieri. Non modifica mai la prescrizione e i suoi segni d'allarme sono lo stesso testo fisso.", "Si le patient accepte, le Patient Agent envoie des rappels de prise et des suivis quotidiens. Il ne modifie jamais la prescription, et ses signes d'alerte sont le même texte fixe."],
+"Import from FSE": ["Importa dal FSE", "Importer du FSE"],
+"Last {0} quarters": ["Ultimi {0} trimestri", "{0} derniers trimestres"],
+"Last check-in": ["Ultimo check-in", "Dernier suivi"],
+"Last year": ["Anno scorso", "Année dernière"],
+"Last year (tests)": ["Anno scorso (test)", "Année dernière (tests)"],
+"Last year's district rate": ["Tasso del distretto l'anno scorso", "Taux du district l'an dernier"],
+"Local resistance": ["Resistenze locali", "Résistances locales"],
+"Local resistance model": ["Modello di resistenza locale", "Modèle de résistance locale"],
+"Local resistance model: simulated territorial data, {0} districts, {1}": ["Modello di resistenza locale: dati territoriali simulati, {0} distretti, {1}", "Modèle de résistance locale : données territoriales simulées, {0} districts, {1}"],
+"Mean absolute error of the district rate, in percentage points, weighted by number of tests. Lower is better.": ["Errore assoluto medio del tasso del distretto, in punti percentuali, pesato per numero di test. Più basso è meglio.", "Erreur absolue moyenne du taux du district, en points de pourcentage, pondérée par le nombre de tests. Plus bas, c'est mieux."],
+"Model": ["Modello", "Modèle"],
+"Network average": ["Media della rete", "Moyenne du réseau"],
+"No allergy information in the record. Penicillins stay locked until the GP confirms ({0}).": ["Nessuna informazione sulle allergie nel fascicolo. Le penicilline restano bloccate finché il medico non conferma ({0}).", "Aucune information sur les allergies dans le dossier. Les pénicillines restent bloquées jusqu'à la confirmation du médecin ({0})."],
+"No penicillin resistance has been described in group A strep.": ["Nello streptococco di gruppo A non è stata descritta resistenza alla penicillina.", "Aucune résistance à la pénicilline n'a été décrite chez le streptocoque du groupe A."],
+"Odds ratio per doubling of prescribing": ["Odds ratio per raddoppio delle prescrizioni", "Odds ratio par doublement des prescriptions"],
+"One logistic regression per pathogen and antibiotic, on test-level results (resistant or not):": ["Una regressione logistica per patogeno e antibiotico, sui risultati dei singoli test (resistente o no):", "Une régression logistique par pathogène et antibiotique, sur les résultats de chaque test (résistant ou non) :"],
+"Open patient view": ["Apri la vista paziente", "Ouvrir la vue patient"],
+"Outcome": ["Esito", "Résultat"],
+"Pair": ["Coppia", "Couple"],
+"Patient Agent": ["Patient Agent", "Patient Agent"],
+"Patient Agent (follow-up)": ["Patient Agent (follow-up)", "Patient Agent (suivi)"],
+"Patient Agent started": ["Patient Agent avviato", "Patient Agent démarré"],
+"Patient Agent: reminders, daily check-ins and outcomes, updated as patients answer": ["Patient Agent: promemoria, check-in giornalieri ed esiti, aggiornati man mano che i pazienti rispondono", "Patient Agent : rappels, suivis quotidiens et résultats, mis à jour au fil des réponses des patients"],
+"Patient follow-up": ["Follow-up pazienti", "Suivi des patients"],
+"Patient follow-up: answers entered in the in-app patient view, plus simulated patients when demo data is on.": ["Follow-up pazienti: risposte inserite nella vista paziente dell'app, più pazienti simulati quando i dati demo sono attivi.", "Suivi des patients : réponses saisies dans la vue patient de l'application, plus des patients simulés quand les données de démo sont activées."],
+"Patient view": ["Vista paziente", "Vue patient"],
+"Patient's language": ["Lingua del paziente", "Langue du patient"],
+"Patients followed": ["Pazienti seguiti", "Patients suivis"],
+"Penicillin allergy": ["Allergia alla penicillina", "Allergie à la pénicilline"],
+"Plan": ["Piano", "Plan"],
+"Practice district": ["Distretto dello studio", "District du cabinet"],
+"Prescribing vs network": ["Prescrizioni vs rete", "Prescriptions vs réseau"],
+"Prescribing vs network: the district's GP prescribing of the driver antibiotics over the last {0} quarters, divided by the network average.": ["Prescrizioni vs rete: le prescrizioni dei medici di famiglia del distretto per gli antibiotici in causa negli ultimi {0} trimestri, divise per la media della rete.", "Prescriptions vs réseau : les prescriptions des médecins généralistes du district pour les antibiotiques en cause sur les {0} derniers trimestres, divisées par la moyenne du réseau."],
+"Probability of resistance by district from GP prescribing and past resistance. Trained on simulated territorial data.": ["Probabilità di resistenza per distretto dalle prescrizioni dei medici di famiglia e dalle resistenze passate. Addestrato su dati territoriali simulati.", "Probabilité de résistance par district à partir des prescriptions des médecins généralistes et des résistances passées. Entraîné sur des données territoriales simulées."],
+"Probability of resistance by district, learned from GP prescribing and past resistance": ["Probabilità di resistenza per distretto, appresa dalle prescrizioni dei medici di famiglia e dalle resistenze passate", "Probabilité de résistance par district, apprise à partir des prescriptions des médecins généralistes et des résistances passées"],
+"Reminds the patient of each dose, asks daily how they are and records the outcome. It uses the prescription exactly as entered.": ["Ricorda al paziente ogni dose, chiede ogni giorno come sta e registra l'esito. Usa la prescrizione esattamente come inserita.", "Rappelle chaque prise au patient, lui demande chaque jour comment il va et enregistre le résultat. Il utilise la prescription exactement telle que saisie."],
+"Respiratory": ["Respiratorio", "Respiratoire"],
+"Urinary": ["Urinario", "Urinaire"],
+"Show the FHIR record": ["Mostra il record FHIR", "Afficher le dossier FHIR"],
+"Show the calendar file": ["Mostra il file di calendario", "Afficher le fichier d'agenda"],
+"Simulated": ["Simulato", "Simulé"],
+"Simulated data": ["Dati simulati", "Données simulées"],
+"Simulated in prototype": ["Simulato nel prototipo", "Simulé dans le prototype"],
+"Simulated model": ["Modello simulato", "Modèle simulé"],
+"Simulated territorial data: {0} districts, {1} This page shows how the model works. Its numbers say nothing about real districts or real resistance.": ["Dati territoriali simulati: {0} distretti, {1} Questa pagina mostra come funziona il modello. I suoi numeri non dicono nulla di distretti reali o di resistenze reali.", "Données territoriales simulées : {0} districts, {1} Cette page montre le fonctionnement du modèle. Ses chiffres ne disent rien de districts réels ni de résistances réelles."],
+"Simulated true effect": ["Effetto vero simulato", "Effet réel simulé"],
+"Simulated: reads age, allergies, past antibiotics and conditions from synthetic FHIR {0} records. A real connection needs regional accreditation.": ["Simulato: legge età, allergie, antibiotici precedenti e patologie da record FHIR {0} sintetici. Un collegamento reale richiede l'accreditamento regionale.", "Simulé : lit l'âge, les allergies, les antibiotiques antérieurs et les pathologies dans des dossiers FHIR {0} synthétiques. Une vraie connexion nécessite une accréditation régionale."],
+"Site": ["Sede", "Site"],
+"Start Patient Agent": ["Avvia il Patient Agent", "Démarrer le Patient Agent"],
+"Synthetic records in FHIR {0} format, read by the code a real FSE connection would use. No real patients, no connection to a real FSE.": ["Record sintetici in formato FHIR {0}, letti dal codice che userebbe un collegamento reale al FSE. Nessun paziente reale, nessun collegamento a un FSE reale.", "Dossiers synthétiques au format FHIR {0}, lus par le code qu'utiliserait une vraie connexion au FSE. Aucun patient réel, aucune connexion à un vrai FSE."],
+"Test results on simulated {0} data": ["Risultati del test su dati simulati {0}", "Résultats du test sur données simulées {0}"],
+"Tests in {0}": ["Test nel {0}", "Tests en {0}"],
+"The model is slightly more accurate than last year's rate and clearly better than the network average. Its prescribing effect is smaller than the simulated truth because past resistance already carries part of it.": ["Il modello è leggermente più accurato del tasso dell'anno scorso e nettamente migliore della media della rete. Il suo effetto delle prescrizioni è più piccolo di quello vero simulato perché le resistenze passate ne contengono già una parte.", "Le modèle est un peu plus précis que le taux de l'an dernier et nettement meilleur que la moyenne du réseau. Son effet des prescriptions est plus faible que l'effet réel simulé, car les résistances passées en portent déjà une partie."],
+"The patient agrees to reminders and check-ins.": ["Il paziente acconsente a promemoria e check-in.", "Le patient accepte les rappels et les suivis."],
+"The patient must agree to reminders and check-ins first.": ["Prima il paziente deve acconsentire a promemoria e check-in.", "Le patient doit d'abord accepter les rappels et les suivis."],
+"Enter doses per day between {0} and {1}.": ["Inserisci un numero di dosi al giorno tra {0} e {1}.", "Saisissez un nombre de prises par jour entre {0} et {1}."],
+"Enter the number of days between {0} and {1}.": ["Inserisci un numero di giorni tra {0} e {1}.", "Saisissez un nombre de jours entre {0} et {1}."],
+"Enter the time of the first dose as HH:MM.": ["Inserisci l'ora della prima dose come HH:MM.", "Saisissez l'heure de la première prise au format HH:MM."],
+"Trained on {0}, tested on {1}, which the model never saw.": ["Addestrato su {0}, testato su {1}, che il modello non ha mai visto.", "Entraîné sur {0}, testé sur {1}, que le modèle n'a jamais vu."],
+"Warning signs reported": ["Segni d'allarme segnalati", "Signes d'alerte signalés"],
+"Warnings": ["Allarmi", "Alertes"],
+"What if": ["E se", "Et si"],
+"What if prescribing changed?": ["E se le prescrizioni cambiassero?", "Et si les prescriptions changeaient ?"],
+"all doses confirmed": ["tutte le dosi confermate", "toutes les prises confirmées"],
+"doses confirmed ÷ doses due": ["dosi confermate ÷ dosi previste", "prises confirmées ÷ prises prévues"],
+"percentage points": ["punti percentuali", "points de pourcentage"],
+"simulated": ["simulati", "simulés"],
+"· age and allergy from the simulated FSE": ["· età e allergia dal FSE simulato", "· âge et allergie issus du FSE simulé"],
+"· warning signs reported": ["· segni d'allarme segnalati", "· signes d'alerte signalés"],
+"· No antibiotic": ["· Nessun antibiotico", "· Pas d'antibiotique"],
+"{n} days ago": ["{n} giorni fa", "il y a {n} jours"],
+"Local estimate for District {d}, {q}: about {p} of group A strep resistant to macrolides.": ["Stima locale per il Distretto {d}, {q}: circa il {p} degli streptococchi di gruppo A resistente ai macrolidi.", "Estimation locale pour le district {d}, {q} : environ {p} des streptocoques du groupe A résistants aux macrolides."],
+"Follow-up started: {n} doses over {d} days, with reminders and daily check-ins.": ["Follow-up avviato: {n} dosi in {d} giorni, con promemoria e check-in giornalieri.", "Suivi démarré : {n} prises sur {d} jours, avec rappels et suivis quotidiens."],
+"Follow-up started: daily check-ins for {d} days.": ["Follow-up avviato: check-in giornalieri per {d} giorni.", "Suivi démarré : suivis quotidiens pendant {d} jours."],
+"Demo clock moved forward {n} day(s).": ["Orologio demo avanti di {n} giorno/i.", "Horloge démo avancée de {n} jour(s)."],
+"Includes {n} simulated patients because demo data is on. Turn it off in the sidebar to see only follow-ups recorded here.": ["Include {n} pazienti simulati perché i dati demo sono attivi. Disattivali nella barra laterale per vedere solo i follow-up registrati qui.", "Inclut {n} patients simulés car les données de démo sont activées. Désactivez-les dans la barre latérale pour ne voir que les suivis enregistrés ici."],
+"{r} recorded here · {s} simulated": ["{r} registrati qui · {s} simulati", "{r} enregistrés ici · {s} simulés"],
+"Outcomes reported: {n}": ["Esiti segnalati: {n}", "Résultats signalés : {n}"],
+"Couldn't adapt the messages. The standard wording is kept.": ["Non è stato possibile adattare i messaggi. Resta il testo standard.", "Impossible d'adapter les messages. Le texte standard est conservé."],
+"Personalise messages with AI": ["Personalizza i messaggi con l'IA", "Personnaliser les messages avec l'IA"],
+"Writing…": ["Scrittura…", "Rédaction…"],
+"Start the Patient Agent after a decision in New consultation, then open the case here.": ["Avvia il Patient Agent dopo una decisione in Nuova visita, poi apri qui il caso.", "Démarrez le Patient Agent après une décision dans Nouvelle consultation, puis ouvrez le cas ici."],
+"No follow-ups yet.": ["Ancora nessun follow-up.", "Aucun suivi pour l'instant."],
+"Dose confirmed by the patient": ["Dose confermata dal paziente", "Prise confirmée par le patient"],
+"Patient check-in": ["Check-in del paziente", "Suivi du patient"],
+"Outcome reported by the patient": ["Esito segnalato dal paziente", "Résultat signalé par le patient"],
+"Patient messages adapted by AI": ["Messaggi al paziente adattati dall'IA", "Messages au patient adaptés par l'IA"],
+"Woman": ["Donna", "Femme"],
+"Man": ["Uomo", "Homme"],
+"Girl": ["Bambina", "Fille"],
+"Boy": ["Bambino", "Garçon"],
+"penicillin allergy": ["allergia alla penicillina", "allergie à la pénicilline"],
+"no known allergies": ["nessuna allergia nota", "aucune allergie connue"],
+"allergies not recorded": ["allergie non registrate", "allergies non renseignées"],
+"The calendar file couldn't be saved here. Open “Show the calendar file” below to copy it.": ["Qui non è stato possibile salvare il file di calendario. Apri “Mostra il file di calendario” qui sotto per copiarlo.", "Le fichier d'agenda n'a pas pu être enregistré ici. Ouvrez « Afficher le fichier d'agenda » ci-dessous pour le copier."]
+});
+
 // ---------- Shell ----------
 
 function render() {
   clearInvalidSelection();
   document.querySelectorAll(".nav-btn").forEach(b => b.setAttribute("aria-current", b.dataset.view === S.view ? "page" : "false"));
   const views = { dash: viewDashboard, consult: viewConsult, log: viewLog, priors: viewPriors, rules: viewRules,
-    network: viewNetwork, validate: viewValidate, baseline: viewBaseline, pathways: viewPathways, integrations: viewIntegrations, trust: viewTrust };
+    network: viewNetwork, validate: viewValidate, baseline: viewBaseline, followup: viewFollowup, local: viewLocal, pathways: viewPathways, integrations: viewIntegrations, trust: viewTrust };
   $("main").innerHTML = `<div class="site-note" role="note"><b>Demonstration</b> · Not a medical device. Don't type names or other details that identify a patient.</div>` + views[S.view]();
   translateDom($("main"));
   const m = document.getElementById("msg");
@@ -2814,7 +3619,8 @@ window.setDraft = setDraft; window.decide = decide; window.prescribe = prescribe
 window.S = S; window.setPrior = setPrior; window.copySummary = copySummary;
 Object.assign(window, { setNote, setDays, confirmCapture, exampleNote, extractFindings, toggleMic, setLeafLang, setLeafInstr, resetLeaf,
   adaptLeaflet, giveLeaflet, copyText, setNet, valFile, valExample, valClear, setValMap,
-  baseFile, baseExample, baseClear, setBaseMap, setBaseUnit });
+  baseFile, baseExample, baseClear, setBaseMap, setBaseUnit,
+  setFseSel, importFse, setDistrict, setLocal, setFuDraft, startFollowup, openFollowup, fuSelect, advanceClock, takeDose, setCi, submitCheckin, setOutcome, downloadIcs, aiPatientMsg });
 
 const ASIDE = document.querySelector("aside");
 const ASIDE_HTML = ASIDE.innerHTML;
@@ -2854,7 +3660,7 @@ function setDemo(v) {
 window.setDemo = setDemo;
 window.setLang = setLang;
 // Test hooks (used by automated checks)
-Object.assign(window.PS_TEST, { render: render, CAP: CAP, loadValText: loadValText, runBaseline: runBaseline, loadBaseText: loadBaseText, baseSyntheticCSV: baseSyntheticCSV, abxOf: abxOf, diagOf: diagOf });
+Object.assign(window.PS_TEST, { fseRead: fseRead, FSE_SIM: FSE_SIM, localP: localP, LOCAL_AMR: LOCAL_AMR, perDayOf: perDayOf, daysOf: daysOf, planDoses: planDoses, fuPlans: fuPlans, icsFor: icsFor, zipOne: zipOne, render: render, CAP: CAP, loadValText: loadValText, runBaseline: runBaseline, loadBaseText: loadBaseText, baseSyntheticCSV: baseSyntheticCSV, abxOf: abxOf, diagOf: diagOf });
 rebuildLog();
 renderAside();
 render();
